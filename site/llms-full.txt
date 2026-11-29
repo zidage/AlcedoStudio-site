@@ -1,6 +1,6 @@
-# Features of Alcedo Studio 0.3.6
+# Features of Alcedo Studio 0.3.7
 
-All features of Alcedo Studio 0.3.6, by area.
+All features of Alcedo Studio 0.3.7, by area.
 
 Source: https://aoraw.org/features/
 
@@ -11,10 +11,11 @@ Alcedo Studio reads RAW files with the project's fork of LibRaw.
 - **Cameras**: Canon, Nikon, Sony, Fujifilm, Panasonic, OM System, Leica, Hasselblad, Phase One (including the 150 MP IQ4), Pentax, Sigma, and DNG files from phones and drones. See the [supported cameras](https://github.com/zidage/AlcedoStudio/blob/main/docs/supported_cameras.md) and [supported formats](https://github.com/zidage/AlcedoStudio/blob/main/docs/supported_raw_formats.md).
 - **Nikon HE**: High Efficiency NEF files from the Z 8, Z 9, Z 6 III, and Z 50 II.
 - **Camera color**: Camera color matrices, with spectral data from rawtoaces-data for some cameras. DNG files use their own HueSatMap and LookTable.
-- **DCP camera profiles** (0.3.6): Set a DCP folder in Settings > LUTs and Color Management. The Camera Profile section of the RAW panel matches the profiles to the camera, and the tone curve of the selected profile loads into the Tone Curve. You supply the DCP files, for example the CameraProfiles folder of Lightroom Classic or the profiles of Adobe DNG Converter. The result can look different from Adobe Camera Raw and from the camera.
+- **DCP camera profiles**: Set a DCP folder in Settings > LUTs and Color Management. The Camera Profile section of the RAW panel matches the profiles to the camera, and the tone curve of the selected profile loads into the Tone Curve. You supply the DCP files, for example the CameraProfiles folder of Lightroom Classic or the profiles of Adobe DNG Converter. The result can look different from Adobe Camera Raw and from the camera.
 - **Demosaicing**: RCD is the default for Bayer sensors. The Neural Engine is the default for X-Trans sensors and also works with Bayer files. It is a small neural network distilled from DemosaicNet that runs on the GPU.
+- **AI Denoise** (0.3.7): Removes noise from Bayer RAW photos and demosaics them, in the editor and in export. Download the model in Settings > AI Models, then turn on AI Denoise in RAW Decode. It runs on DirectML on Windows and on the Apple Neural Engine on Apple Silicon. To turn it on for several photos, copy and paste the RAW Decode settings. If AI Denoise fails, the editor and the export item show the error, and you can turn AI Denoise off there.
 - **Highlight reconstruction**: Inpaint Opposed, adapted from darktable and RawTherapee.
-- **Lens correction**: Lensfun profiles for distortion, lateral chromatic aberration, and vignetting, with Lanczos-3 resampling. Auto mode finds the built-in lens of the Fujifilm GFX100RF, Ricoh GR III, and Ricoh GR IIIx.
+- **Lens correction**: Lensfun profiles for distortion, lateral chromatic aberration, and vignetting, with Lanczos-3 resampling. Auto mode checks the lens name and the focal length of the shot before it uses a profile, and finds the built-in lens of the Fujifilm GFX100RF, Ricoh GR III, and Ricoh GR IIIx.
 - **Other image files**: JPEG, PNG, TIFF, and OpenEXR. The embedded color profile converts the image into ACES. OpenEXR, PQ, and HLG images are marked as HDR.
 
 ## Scene-referred color
@@ -26,7 +27,7 @@ The image stays scene-referred in 32-bit floating point from decoding to the las
 - **Display transform**: ACES 2.0, OpenDRT, or Film Print. For ACES 2.0 and OpenDRT, set the target color space, transfer function, and peak luminance.
 - **Output targets**: Rec.709, Display P3, and Rec.2020, with PQ and HLG.
 - **HDR preview**: On a Mac with an HDR display, the editor shows the HDR result (EDR).
-- **Windows color management** (0.3.6): The editor, the comparison view, LUT previews, and the thumbnails of the Library, filmstrip, and search convert to the ICC profile of the monitor that shows them. Settings > LUTs and Color Management shows the profile in use.
+- **Windows color management**: The editor, the comparison view, LUT previews, and the thumbnails of the Library, filmstrip, and search convert to the ICC profile of the monitor that shows them. Settings > LUTs and Color Management shows the profile in use.
 - **Contrast**: An S-curve on OkLab lightness. It keeps brightness and hue.
 
 ## Node-based editing
@@ -38,7 +39,7 @@ The edit of each photo is a node graph. Each Color Grade node has its own adjust
 - **Color Grade**: Tone, tone curve, color wheels, selective color, detail, and masks. A Color Grade with masks changes only the masked area.
 - **Display Transform**: ACES 2.0, OpenDRT, or Film Print.
 - **Node editing**: Add, connect, rename, select several, and delete nodes. Each change is a history step and is saved with the version.
-- **Hide a layer** (0.3.6): The eye button on a Color Grade row hides it, and a hidden layer is not processed. A Color Grade without connections stays in the document.
+- **Hide a layer**: The eye button on a Color Grade row hides it, and a hidden layer is not processed. A Color Grade without connections stays in the document.
 - **Lock**: The default grade layers are locked. You can lock any layer.
 
 ## Adjustments
@@ -46,11 +47,11 @@ The edit of each photo is a node graph. Each Color Grade node has its own adjust
 The adjustments of the selected node are on the panel at the right of the editor.
 
 - **Tone**: Exposure, contrast, highlights, shadows, whites, and blacks. Highlights and Shadows use local tone mapping.
-- **Tone math** (0.3.6): The Shadows lift keeps black, so strong lifts do not make the shadows grey or brighter than the midtones. Whites and Blacks change only their own side of middle grey, by up to 3 stops. Shadows and Highlights apply before the Tone Curve.
-- **Sliders** (0.3.6): Each slider has a value field and resets on a double click. Exposure drags from −5 to +5 EV and accepts −10 to +10 EV. Highlights accepts down to −150 and Shadows up to +150.
-- **Tone curve** (0.3.6): An RGB curve and separate red, green, and blue curves. The plot shows the histogram of the curve input and stop marks from middle grey. A right click removes a point.
-- **Curve presets** (0.3.6): Linear, Soft Contrast, Medium Contrast, Strong Contrast, Cl. Digit, and curves sampled from Kodak 2383, Velvia 50, and Ektachrome E100.
-- **Default look** (0.3.6): New RAW imports use Cl. Digit, a curve shaped after the RawTherapee default curve. In Settings > Default Behavior > RAW Import, set the exposure, saturation, curve preset, display transform, and lens correction of new RAW imports.
+- **Tone math**: The Shadows lift keeps black, so strong lifts do not make the shadows grey or brighter than the midtones. Whites and Blacks change only their own side of middle grey, by up to 3 stops. Shadows and Highlights apply before the Tone Curve.
+- **Sliders**: Each slider has a value field and resets on a double click. Exposure drags from −5 to +5 EV and accepts −10 to +10 EV. Highlights accepts down to −150 and Shadows up to +150.
+- **Tone curve**: An RGB curve and separate red, green, and blue curves. The plot shows the histogram of the curve input and stop marks from middle grey. A right click removes a point.
+- **Curve presets**: Linear, Soft Contrast, Medium Contrast, Strong Contrast, Cl. Digit, and curves sampled from Kodak 2383, Velvia 50, and Ektachrome E100.
+- **Default look**: New RAW imports use Cl. Digit, a curve shaped after the RawTherapee default curve. In Settings > Default Behavior > RAW Import, set the exposure, saturation, curve preset, display transform, and lens correction of new RAW imports.
 - **Color wheels**: Lift, Gamma, and Gain for shadows, midtones, and highlights, and Offset for all tones. Master values are in EV.
 - **Selective color**: Adjust colors by hue range. The rails show the colors of the selected hue.
 - **Detail**: Clarity and sharpening.
@@ -93,7 +94,7 @@ Use the 113 film LUTs of the official packages or your own 3D CUBE LUTs, in any 
 - **Encodings**: 50 scene and display encodings for the input and output of each LUT, such as ACES, ARRI LogC3 and LogC4, Canon Log, Fujifilm F-Log and F-Log2 C, Panasonic V-Log, Nikon N-Log, Apple Log and Apple Log 2, DaVinci Intermediate, Cineon, sRGB, BT.1886, PQ, and HLG.
 - **Display-encoded LUTs**: When a LUT outputs a display encoding, the ACES 2.0 inverse output transform brings the result back into the scene space.
 - **Saved encodings**: Alcedo can store the encoding pair of a LUT. Copied adjustments keep the pair.
-- **LUT browser**: Grid or list. Filter by category, source, brand, and print stock. Grid tiles preview each LUT on the open photo. Strength from 0 to 100%.
+- **LUT browser**: Grid or list. Filter by category, source, brand, and print stock. Grid tiles and list rows preview each LUT on the open photo. Strength from 0 to 100%.
 - **Grain**: Based on Realistic Film Grain Rendering (IPOL 2017). Strength from 0 to 200%. The grain scale stays the same as you zoom.
 - **Halation**: A red glow around edges with high contrast.
 - **Diffusion**: A black mist filter. Bright lights get a soft glow, and midtone detail stays sharp.
@@ -107,6 +108,7 @@ Edits run as a graph on the GPU in 32-bit floating point. The preview updates wh
 - **Caching**: RAW decoding and geometry results are cached by revision. Color Grade nodes run again on every change.
 - **GPU memory**: Color Grade nodes write to two RGBA32F buffers in turn, so memory does not grow with the number of nodes. Demosaicing, highlight reconstruction, and local tone mapping share one memory pool that is released after rendering.
 - **Preview size**: 2560 px on the long edge while you drag, 4096 px at rest. When you zoom in, only the visible region renders, at 1:1.
+- **First frame** (0.3.7): While the first frame of a photo renders, the editor shows a preview, the current render step, and the progress.
 - **One pipeline**: The preview, thumbnails, analysis, and export use the same pipeline. Thumbnails and export use their own GPU resources, so they do not slow the preview.
 - **Scopes**: Histogram and RGB waveform, with filled channels and clipping marks.
 
@@ -116,15 +118,17 @@ The library is a DuckDB database inside one project file.
 
 - **Project file**: One .alcd file holds the folders, metadata, search indexes, and the full edit history of every photo. To back up a library, copy the file. Projects with databases over 2 GiB open, and saves stream the database.
 - **Import**: RAW, JPEG, PNG, TIFF, and OpenEXR. Choose the file types for each folder. Files are recognized by content.
-- **Drag to import** (0.3.6): Drag files or folders onto the Library or onto a collection.
-- **Layouts** (0.3.6): Justified rows show the photos in rows of one height and keep each photo's shape. Camera, exposure, date, labels, and rating show on hover. Switch to the Classic grid in Settings > Language / Theme.
+- **Drag to import**: Drag files or folders onto the Library or onto a collection.
+- **Layouts**: Justified rows show the photos in rows of one height and keep each photo's shape. Camera, exposure, date, labels, and rating show on hover. Switch to the Classic grid in Settings > Language / Theme.
 - **Album inspector**: Group the photos by date, camera, lens, label, and rating, and select a group to filter. Sections fold, and Camera, Labels, and Lens have a search field.
 - **Collections**: Nested collections in a tree. Create and rename in place, drag to move, and see photo counts.
+- **Mounted folders** (0.3.7): Mount a folder from the Collections sidebar. A mounted collection follows the changes on disk, and a photo keeps its edits when it moves inside the mount. Import Folder can remember whether to import or to mount.
+- **Disks** (0.3.7): The Disk section of the sidebar groups the folders by drive and shows when a drive is offline. Reconnect a folder, locate a missing photo, or remove missing entries. Folder views show the subfolders above the photos.
 - **Ratings and marks**: Star ratings and edit marks on the photo cards. On larger cards, click a star to rate.
-- **Color labels** (0.3.6): Seven color labels with your own names, and a Delete mark. Filter with By Custom Label. Set labels, the Delete mark, and ratings for the whole selection in the Inspector.
+- **Color labels**: Seven color labels with your own names, and a Delete mark. Filter with By Custom Label. Set labels, the Delete mark, and ratings for the whole selection in the Inspector.
 - **Sort and group**: By any field, import day, capture time, or last edit time. Groups fold and unfold.
 - **Shooting heatmap**: A year of shooting activity. Click a day to filter.
-- **Speed** (0.3.6): In a 2,943-photo library, one scroll step in Justified rows takes 4.6 ms, and cached thumbnails return in 3 ms after a zoom.
+- **Speed**: In a 2,943-photo library, one scroll step in Justified rows takes 4.6 ms, and cached thumbnails return in 3 ms after a zoom.
 
 ## Search and AI labels
 
@@ -133,7 +137,7 @@ All search runs on your computer.
 - **Metadata search**: Camera, lens, date, ISO, focal length, aperture, shutter speed, and rating, in any combination.
 - **Search terms**: "6.7" means June 7. "iso800" does not match ISO 8000. "dng" is a file type. Several terms must all match.
 - **Natural-language search**: Multilingual CLIP models with an HNSW vector index. Download and turn them on in Settings > AI Models.
-- **AI labels** (0.3.6): Labels are generated from the camera previews, about 16 times faster than in 0.3.5: 131 photos per second on an RTX 3080 Laptop GPU. The editor frees its GPU memory while labels are generated.
+- **AI labels**: Labels are generated from the camera previews, about 16 times faster than in 0.3.5: 131 photos per second on an RTX 3080 Laptop GPU. The editor frees its GPU memory while labels are generated.
 - **Search palette**: Recent searches, commands, filters, and photo previews in one window. Enter applies the search to the Library.
 - **Search speed**: In a 20,000-photo library, the live preview takes about 12 ms and an applied search 13 to 21 ms, on a background thread.
 
@@ -143,6 +147,8 @@ Every adjustment is a step in a Git-like history that is saved in the project fi
 
 - **Versions**: Several named versions for each photo. Branch a new version from any step of the history.
 - **Undo**: The history is saved in the project, so you can undo steps after a restart.
+- **Edit presets** (0.3.7): Drag a version into Presets to save it as a preset, or drag a preset into Versions to apply it as a new version. Search the presets and preview them in a grid or a list. Apply a preset to several photos in the Library.
+- **Preset files** (0.3.7): Export Version in the context menu saves a .alcpreset file that you can share. Apply a preset file directly, or add it to the preset browser.
 - **Compare**: Before and after, or two versions. Side by side or with a divider, left and right or top and bottom.
 - **Copy adjustments**: Copy a full look, or select versions, nodes, or single settings, including RAW decoding, white balance, lens correction, and crop. Pasting to many photos runs in the background.
 - **Shortcuts**: You can change the keyboard shortcuts. Conflicts are checked.
@@ -156,16 +162,16 @@ Export uses the same pipeline as the preview.
 - **Size**: Original, long edge, bounding box, or print size with DPI.
 - **File names**: Source name, date, camera, lens, aperture, shutter speed, ISO, rating, and a sequence number.
 - **Metadata**: Keep or remove EXIF, the ICC profile, and GPS separately. Camera and lens serial numbers and the edit history are never written.
-- **Export queue**: Add to Export Queue opens the Export tab. A photo can be queued again after an export.
+- **Export queue**: Add to Export Queue opens the Export tab. A photo can be queued again after an export. A photo whose file is missing is marked and stays in the queue while the other photos export.
 - **Destination**: The last export folder is remembered after a restart.
 
 ## alcedo-cli and AI agents
 
 alcedo-cli installs with Alcedo Studio and has a command for each action of the interface. Scripts, terminals, and AI agents such as Claude Code and Codex use it. [Command reference](https://github.com/zidage/alcedo-skills/blob/main/skills/alcedo/references/README.md).
 
-- **Projects and library**: Create, open, and save projects. Import folders. List, rate, label, select, and delete photos. Read metadata and thumbnails. Search, including natural-language search.
-- **Editing**: Open photos. Read and set any adjustment, or several in one step. Edit nodes and LUTs. List Film Print stocks. Undo, redo, and read the history.
-- **Versions**: Create, branch, switch, rename, and delete versions. Copy and paste adjustments between photos.
+- **Projects and library**: Create, open, and save projects. Import and mount folders. List, rate, label, select, and delete photos. Read metadata and thumbnails. Search, including natural-language search.
+- **Editing**: Open photos. Read and set any adjustment, or several in one step. Edit nodes and LUTs. Turn on AI Denoise. List Film Print stocks. Undo, redo, and read the history.
+- **Versions**: Create, branch, switch, rename, and delete versions. List, save, and apply edit presets. Copy and paste adjustments between photos.
 - **Output**: Render previews, export with the options of the export panel, and follow background tasks until they finish.
 - **Sessions**: A headless session runs in the background for batch work. An agent can also work in the window that you use.
 - **Control**: While an agent works in your window, your edit controls are locked. Pan, zoom, and scopes stay available. Stop ends the agent's control at once.
@@ -178,6 +184,7 @@ alcedo-cli installs with Alcedo Studio and has a command for each action of the 
 The AI models run on your computer. Download them in Settings > AI Models, where each model shows its license, size, and download progress.
 
 - **AI Masks**: SAM 2.1 (Hiera tiny) for points, paths, and boxes. S3OD with a DINOv3 image encoder for Subject.
+- **AI Denoise** (0.3.7): A UtNet2 Bayer denoiser that Alcedo Studio fine-tuned from the public RawNIND weights (CC BY 4.0), trained on the Raw Natural Image Noise Dataset. It runs as an FP16 ONNX model.
 - **Search and labels**: Multilingual CLIP models.
 - **Loading**: Models load when a tool needs them.
 - **Sky model**: The license of its training data is not clear. Read the model information before commercial use.
@@ -199,7 +206,7 @@ Alcedo Studio runs on 64-bit Windows and on Macs with Apple Silicon.
 - **macOS**: macOS 13.3 or later on Apple Silicon (M1 or later), with Metal.
 - **Memory**: 8 GB at least. 16 GB or more for large libraries.
 - **Downloads in the app**: AI models and film LUTs are separate downloads in Settings.
-- **Upgrading to 0.3.6**: Photos edited in earlier versions with Shadows, Highlights, Whites, Blacks, or the Tone Curve can look different. Projects from 0.2.9 or earlier do not open in 0.3.
+- **Upgrading from 0.3.5 or earlier**: Photos edited in 0.3.5 or earlier with Shadows, Highlights, Whites, Blacks, or the Tone Curve can look different. Projects from 0.2.9 or earlier do not open in 0.3.
 
 ## Open-source components
 
@@ -210,7 +217,7 @@ Alcedo Studio is released under GPL-3.0-only and uses these projects. The full l
 - **Interface**: Qt, QuickQanava.
 - **Color**: ACES 2.0 output transforms (aces-core), OpenDRT by Jed Smith, rawtoaces-data.
 - **Film**: spectral_film_lut by Jan Lohse, spektrafilm by Andrea Volpato, fotufilm-engine, Realistic Film Grain Rendering (IPOL 2017).
-- **AI**: SAM 2.1, S3OD, DINOv3, CLIP.
+- **AI**: SAM 2.1, S3OD, DINOv3, CLIP, RawNIND (UtNet2), ONNX Runtime, DirectML.
 - **Demosaicing**: RCD by Luis Sanz Rodríguez, DemosaicNet (Gharbi et al., 2016).
 - **Highlights**: darktable, RawTherapee.
 - **Trademarks**: ACES is a trademark of A.M.P.A.S. Alcedo Studio is an independent project and is not affiliated with or endorsed by A.M.P.A.S., the Academy Software Foundation, Jed Smith, or the other authors named here. Film names such as Kodak and Fujifilm are trademarks of their owners and identify the films that Film Print simulates.

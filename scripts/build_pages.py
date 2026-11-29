@@ -28,13 +28,13 @@ COPY = ROOT / "copy"
 ORIGIN = "https://aoraw.org"
 
 # Update these together for each release (and the date in home.release in copy/*.md).
-VERSION = "0.3.6"
-RELEASE_DATE = "2026-11-17"
-UPDATED = "2026-11-17"  # sitemap lastmod
-BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3009"
+VERSION = "0.3.7"
+RELEASE_DATE = "2026-11-26"
+UPDATED = "2026-11-29"  # sitemap lastmod
+BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3010"
 DOWNLOAD = {
-    "windows": f"{BUILDS}/windows-x86_64/AlcedoStudio-0.3.6-Windows-AMD64.exe",
-    "mac": f"{BUILDS}/macos-arm64/AlcedoStudio-0.3.6-Darwin-arm64.dmg",
+    "windows": f"{BUILDS}/windows-x86_64/AlcedoStudio-0.3.7-Windows-AMD64.exe",
+    "mac": f"{BUILDS}/macos-arm64/AlcedoStudio-0.3.7-Darwin-arm64.dmg",
 }
 CHECKSUMS = {
     "windows": f"{BUILDS}/windows-x86_64/SHA256SUMS-windows-x86_64.txt",
