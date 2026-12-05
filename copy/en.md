@@ -46,11 +46,43 @@ Review notes:
 - home.source: Source code
 - home.source.note: GitHub, GPL-3.0
 - home.checksums: SHA-256 checksums
+- home.all: All downloads
+- home.preview: Version {preview} Preview is ready for testing, with the first Linux build.
+- home.preview.link: Preview downloads
 - home.older: Older versions
 - home.features: Feature list
 - home.cli: alcedo-cli command reference
 - home.screenshot.alt: The Alcedo Studio editor in version {version}, with a RAW photo of Mesa Arch, the selective color controls, and the color wheels
 - home.screenshot.caption: Photo: Arches National Park (Utah, USA) by LaurentFromSF, discuss.pixls.us, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Edited in Alcedo Studio.
+
+## Download page
+
+- download.meta.title: Download Alcedo Studio for Windows, macOS, and Linux
+- download.meta.description: Download Alcedo Studio {version}, the stable version for Windows and Apple Silicon Mac, or try the {preview} Preview for Windows, macOS, and Linux.
+- download.title: Download
+- download.stable.title: Alcedo Studio {version} Stable
+- download.stable.windows: Windows
+- download.stable.windows.note: Windows 10 or 11, x64, .exe installer
+- download.stable.mac: macOS
+- download.stable.mac.note: Apple Silicon, macOS 13.3 or later, .dmg
+- download.stable.linux: Linux
+- download.stable.linux.note: Not in the stable version yet. Try the preview.
+- download.preview.title: Alcedo Studio {preview} Preview
+- download.preview.windows: Windows
+- download.preview.windows.note: Windows 10 or 11, x64, renders with Vulkan
+- download.preview.mac: macOS
+- download.preview.mac.note: Apple Silicon, macOS 13.3 or later
+- download.preview.linux: Linux
+- download.preview.linux.note: x86_64 AppImage, experimental
+- download.preview.notes.title: Before you install the preview
+- download.preview.note.update: Not offered through the in-app update: install it by hand. Get the final {preview} through the in-app update.
+- download.preview.note.vulkan: Windows renders with Vulkan, a new and experimental backend. Update your GPU driver first. If Vulkan cannot start, Alcedo Studio uses OpenCL.
+- download.preview.note.look: A new demosaic method and a new highlight reconstruction: photos that you edited before can look different in fine detail and in clipped highlights.
+- download.preview.note.linux: Linux: Vulkan 1.3, Wayland and X11. Built with glibc 2.44, so an older distribution can refuse to start it. No AI features are available yet.
+- download.preview.note.report: If you find a problem, [report it on GitHub]({issues}) with the files of the log folder (Settings > About opens it).
+- download.checksums: SHA-256 checksums
+- download.notes: Release notes
+- download.older: Older versions are on [GitHub Releases]({releases}).
 
 ## Features page
 

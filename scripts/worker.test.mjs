@@ -29,6 +29,8 @@ test("Accept-Language picks the best supported language", async () => {
   assert.equal(preferred.headers.get("Location"), "/zh-cn/");
   const english = await request("/zh-cn/features/", { headers: { "Accept-Language": "en-GB" } });
   assert.equal(english.headers.get("Location"), "/features/");
+  const download = await request("/download/", { headers: { "Accept-Language": "zh-CN" } });
+  assert.equal(download.headers.get("Location"), "/zh-cn/download/");
   const other = await request("/", { headers: { "Accept-Language": "fr" } });
   assert.equal(await other.text(), "asset");
 });

@@ -10,9 +10,11 @@ work separate from the desktop application.
 ```text
 copy/en.md, copy/zh-CN.md   all page text, one file per language (reviewed by the maintainer)
 copy/screenshots.md          the screenshot list: what each section's screenshot shows
+AGENTS.md                    design and copy rules for agents (and people) editing the site
 site/                        production files served by Workers (pages are generated)
 src/worker.js                language routing
 scripts/build_pages.py       copy/ -> site/*.html, sitemap.xml, llms.txt, llms-full.txt
+scripts/icons/               Windows, Apple, and Linux logos (Simple Icons, CC0-1.0)
 scripts/build_images.py      screenshots/ -> site/assets/shots, icons, social cards
 scripts/verify_site.py       deployment validation
 wrangler.jsonc               Cloudflare Workers Static Assets configuration
@@ -24,6 +26,8 @@ The site is HTML and CSS only; it has no scripts besides JSON-LD.
   source code links, and one screenshot of the editor.
 - `/features/` and `/zh-cn/features/`: every feature by area. Each area has a screenshot,
   a one-sentence summary, and a list of facts.
+- `/download/` and `/zh-cn/download/`: the stable version and, when there is one, the
+  preview, side by side, with the downloads for each platform and the checksums.
 
 ## Changing the text
 
@@ -63,7 +67,7 @@ JSON-LD (`SoftwareApplication` and `SoftwareSourceCode` on the home pages, `WebP
 
 ## Language routing
 
-`src/worker.js` runs for `/`, `/features/`, `/zh-cn/`, and `/zh-cn/features/`
+`src/worker.js` runs for `/`, `/features/`, `/download/`, and their `/zh-cn/` versions
 (`run_worker_first`); every other file is served from static assets.
 
 - The language switcher links carry `?lang=en` or `?lang=zh-CN`. The Worker stores
@@ -112,7 +116,14 @@ The download and SHA-256 links are maintained by hand. For each release, set `VE
 `scripts/build_pages.py`, update the date in `home.release` in `copy/*.md`, and run
 `python scripts/build_pages.py`. The Windows link is the .exe installer and the macOS
 link is the .dmg (not the updater ZIP). `npm run verify` requires a .exe and a .dmg link
-on both home pages and checks that every download link responds.
+on the home and download pages and checks that every download link responds.
+
+A preview is published on GitHub Releases only; the in-app update does not offer it. Set
+`PREVIEW_TAG` and `PREVIEW` (version, date, release page, the three files, and their
+SHA-256 from the release notes) in `scripts/build_pages.py`, and update the notes in
+`download.preview.*` in `copy/*.md`. The home page then shows one line about the preview
+and the download page shows it beside the stable version. When the final version is out,
+set `PREVIEW = None`.
 
 ## Local preview and checks
 

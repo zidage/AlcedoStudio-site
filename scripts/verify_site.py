@@ -7,7 +7,7 @@ Checks:
 - internal relative links resolve to files under site/
 - each HTML page has title, description, canonical, hreflang, and Open Graph basics
 - robots.txt and sitemap.xml list the public canonical URLs
-- the home pages link a Windows .exe and a macOS .dmg, and every download link responds
+- the home and download pages link a Windows .exe and a macOS .dmg, and every download link responds
 - pages use no scripts except JSON-LD, the JSON-LD parses, and content images have alt text
 - the generated files match copy/ (scripts/build_pages.py --check)
 """
@@ -28,15 +28,19 @@ PUBLIC_ORIGIN = "https://aoraw.org"
 CANONICAL_PAGES = (
     f"{PUBLIC_ORIGIN}/",
     f"{PUBLIC_ORIGIN}/features/",
+    f"{PUBLIC_ORIGIN}/download/",
     f"{PUBLIC_ORIGIN}/zh-cn/",
     f"{PUBLIC_ORIGIN}/zh-cn/features/",
+    f"{PUBLIC_ORIGIN}/zh-cn/download/",
 )
 
 REQUIRED_FILES = (
     "index.html",
     "features/index.html",
+    "download/index.html",
     "zh-cn/index.html",
     "zh-cn/features/index.html",
+    "zh-cn/download/index.html",
     "404.html",
     "robots.txt",
     "sitemap.xml",
@@ -54,6 +58,7 @@ REQUIRED_FILES = (
     "assets/shots/home-en-2560.avif",
 )
 HOME_PAGES = ("index.html", "zh-cn/index.html")
+DOWNLOAD_PAGES = HOME_PAGES + ("download/index.html", "zh-cn/download/index.html")
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -86,14 +91,15 @@ def check_robots_and_sitemap() -> None:
             err(f"sitemap.xml missing canonical URL: {url}")
 
 
-DOWNLOAD_HOST = "https://static.aoraw.org/"
+# Stable builds come from the update server; preview builds from GitHub Releases.
+DOWNLOAD_HOSTS = ("https://static.aoraw.org/", "https://github.com/zidage/AlcedoStudio/releases/download/")
 
 
 def check_download_links() -> None:
     """Download links are maintained by hand in scripts/build_pages.py; make sure they work."""
     links: set[str] = set()
-    for rel in HOME_PAGES:
-        found = [u for u in HREF_SRC_RE.findall((SITE / rel).read_text(encoding="utf-8")) if u.startswith(DOWNLOAD_HOST)]
+    for rel in DOWNLOAD_PAGES:
+        found = [u for u in HREF_SRC_RE.findall((SITE / rel).read_text(encoding="utf-8")) if u.startswith(DOWNLOAD_HOSTS)]
         if not any(u.endswith(".exe") for u in found):
             err(f"{rel}: no Windows .exe download link")
         if not any(u.endswith(".dmg") for u in found):
