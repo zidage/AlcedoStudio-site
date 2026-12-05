@@ -20,6 +20,8 @@
 
 - nav.home: 首页
 
+- nav.download.page: 下载
+
 - nav.language: English
 
 - nav.download: 下载
@@ -60,11 +62,43 @@
 - home.source: 源代码
 - home.source.note: GitHub，GPL-3.0
 - home.checksums: SHA-256 校验值
+- home.all: 全部下载
+- home.preview: {preview} 预览版已可试用，并提供第一个 Linux 版本。
+- home.preview.link: 下载预览版
 - home.older: 历史版本
 - home.features: 功能列表
 - home.cli: alcedo-cli 命令参考（英文）
 - home.screenshot.alt: Alcedo Studio {version} 的编辑器，打开了一张 Mesa Arch 的 RAW 照片，右侧是可选颜色和色轮
 - home.screenshot.caption: 照片：Arches National Park (Utah, USA)，作者 LaurentFromSF，来自 discuss.pixls.us，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)；在 Alcedo Studio 中编辑。
+
+## 下载页
+
+- download.meta.title: 下载 Alcedo Studio：Windows、macOS 和 Linux
+- download.meta.description: 下载 Alcedo Studio {version} 稳定版（Windows 和 Apple Silicon Mac），或试用 {preview} 预览版（Windows、macOS 和 Linux）。
+- download.title: 下载
+- download.stable.title: Alcedo Studio {version} 稳定版
+- download.stable.windows: Windows
+- download.stable.windows.note: Windows 10 或 11，x64，.exe 安装包
+- download.stable.mac: macOS
+- download.stable.mac.note: Apple Silicon，macOS 13.3 或更高版本，.dmg
+- download.stable.linux: Linux
+- download.stable.linux.note: 稳定版暂无 Linux 版本，可以试用预览版。
+- download.preview.title: Alcedo Studio {preview} 预览版
+- download.preview.windows: Windows
+- download.preview.windows.note: Windows 10 或 11，x64，使用 Vulkan 渲染
+- download.preview.mac: macOS
+- download.preview.mac.note: Apple Silicon，macOS 13.3 或更高版本
+- download.preview.linux: Linux
+- download.preview.linux.note: x86_64 AppImage，实验性
+- download.preview.notes.title: 安装预览版之前
+- download.preview.note.update: 预览版不通过应用内更新提供，请手动安装。正式版 {preview} 发布后可通过应用内更新获取。
+- download.preview.note.vulkan: Windows 使用 Vulkan 渲染，这个后端是全新的，仍处于实验阶段。请先更新显卡驱动。Vulkan 无法启动时，Alcedo Studio 会改用 OpenCL。
+- download.preview.note.look: 新的去马赛克算法和高光重建算法：以前编辑过的照片，细节和过曝高光的观感可能会有变化。
+- download.preview.note.linux: Linux：需要 Vulkan 1.3，支持 Wayland 和 X11。基于 glibc 2.44 构建，较旧的发行版可能无法启动。所有 AI 功能暂不可用。
+- download.preview.note.report: 遇到问题时，请[在 GitHub 上反馈]({issues})，并附上日志文件夹里的文件（“设置 > 关于”可以打开该文件夹）。
+- download.checksums: SHA-256 校验值
+- download.notes: 发布说明
+- download.older: 历史版本见 [GitHub Releases]({releases})。
 
 ## 功能页
 

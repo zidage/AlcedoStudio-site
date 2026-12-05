@@ -7,7 +7,7 @@ Usage:
 
 Inputs: copy/en.md and copy/zh-CN.md (the text, reviewed by the maintainer)
 and the screenshots in site/assets/shots (made by scripts/build_images.py).
-Outputs: the four pages, 404.html, sitemap.xml, llms.txt, llms-full.txt, and
+Outputs: the six pages, 404.html, sitemap.xml, llms.txt, llms-full.txt, and
 zh-cn/llms-full.txt. The generated files are committed; do not edit them by hand.
 """
 
@@ -30,7 +30,7 @@ ORIGIN = "https://aoraw.org"
 # Update these together for each release (and the date in home.release in copy/*.md).
 VERSION = "0.3.7"
 RELEASE_DATE = "2026-11-26"
-UPDATED = "2026-11-29"  # sitemap lastmod
+UPDATED = "2026-12-05"  # sitemap lastmod
 BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3010"
 DOWNLOAD = {
     "windows": f"{BUILDS}/windows-x86_64/AlcedoStudio-0.3.7-Windows-AMD64.exe",
@@ -43,6 +43,30 @@ CHECKSUMS = {
 
 REPO = "https://github.com/zidage/AlcedoStudio"
 RELEASES = f"{REPO}/releases"
+ISSUES = f"{REPO}/issues"
+STABLE_NOTES = f"{RELEASES}/tag/v{VERSION}"
+
+# The preview on GitHub Releases, shown beside the stable version on the download page and
+# announced on the home page. It is not offered through the in-app update. Set PREVIEW = None when
+# there is no preview (for example once the final version is out).
+PREVIEW_TAG = "v0.3.8-preview"
+PREVIEW_FILES = f"{RELEASES}/download/{PREVIEW_TAG}"
+PREVIEW: dict | None = {
+    "version": "0.3.8",
+    "date": "2026-12-03",
+    "notes": f"{RELEASES}/tag/{PREVIEW_TAG}",
+    "download": {
+        "windows": f"{PREVIEW_FILES}/AlcedoStudio-0.3.8-Windows-AMD64.exe",
+        "mac": f"{PREVIEW_FILES}/AlcedoStudio-0.3.8-Darwin-arm64.dmg",
+        "linux": f"{PREVIEW_FILES}/AlcedoStudio-0.3.8-Linux-x86_64.AppImage",
+    },
+    # SHA-256 of each file, from the release notes.
+    "sha256": {
+        "windows": "549713524b75193c3f43fd86fa7f1adc12bca751901256f9aeef80fadddd00d3",
+        "mac": "2b4254a0ae6e94c92ef64df005f67ce04c6b2f35d0e315ed689a8a277b5083a0",
+        "linux": "99ea8478ce41db139232a131251dbff6d91677e1c0e7586c0240f9978409156c",
+    },
+}
 LICENSE = f"{REPO}/blob/main/LICENSE"
 CLI_REFERENCE = "https://github.com/zidage/alcedo-skills/blob/main/skills/alcedo/references/README.md"
 
@@ -106,7 +130,8 @@ def parse_copy(lang: Lang) -> None:
 
 
 def fill(text: str) -> str:
-    return text.replace("{version}", VERSION)
+    text = text.replace("{version}", VERSION).replace("{releases}", RELEASES).replace("{issues}", ISSUES)
+    return text.replace("{preview}", PREVIEW["version"]) if PREVIEW else text
 
 
 def inline(text: str) -> str:
@@ -128,14 +153,17 @@ def attr(text: str) -> str:
 
 # --------------------------------------------------------------------------- pages
 
+KINDS = {"home": "", "features": "features/", "download": "download/"}
+
+
 @dataclass
 class Page:
     lang: Lang
-    kind: str  # "home" or "features"
+    kind: str  # a key of KINDS
 
     @property
     def path(self) -> str:
-        return self.lang.prefix + ("features/" if self.kind == "features" else "")
+        return self.lang.prefix + KINDS[self.kind]
 
     @property
     def file(self) -> Path:
@@ -182,6 +210,15 @@ ICONS = {
 }
 
 
+def os_icon(name: str) -> str:
+    """Windows, Apple, and Linux logos from Simple Icons 16.39.0 (CC0-1.0), in scripts/icons/."""
+    path = re.search(r' d="([^"]+)"', (ROOT / "scripts" / "icons" / f"{name}.svg").read_text(encoding="utf-8"))[1]
+    return f'<svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg>'
+
+
+OS = {"windows": "windows", "mac": "apple", "linux": "linux"}
+
+
 def json_ld(data: dict) -> str:
     text = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
     return f'<script type="application/ld+json">\n{text}\n</script>'
@@ -207,7 +244,7 @@ def structured_data(page: Page, title: str, description: str) -> str:
             "softwareVersion": VERSION,
             "datePublished": RELEASE_DATE,
             "downloadUrl": [DOWNLOAD["windows"], DOWNLOAD["mac"]],
-            "releaseNotes": RELEASES,
+            "releaseNotes": STABLE_NOTES,
             "softwareHelp": {"@type": "CreativeWork", "url": lang.docs},
             "license": "https://www.gnu.org/licenses/gpl-3.0.html",
             "isAccessibleForFree": True,
@@ -234,7 +271,7 @@ def structured_data(page: Page, title: str, description: str) -> str:
              "inLanguage": lang.code, "about": {"@id": app_id}, "isPartOf": {"@id": f"{ORIGIN}/#website"}},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Alcedo Studio", "item": home.url},
-                {"@type": "ListItem", "position": 2, "name": plain(s["features.title"]), "item": page.url},
+                {"@type": "ListItem", "position": 2, "name": plain(s[f"{page.kind}.title"]), "item": page.url},
             ]},
         ]
     return json_ld({"@context": "https://schema.org", "@graph": graph})
@@ -281,7 +318,7 @@ def head(page: Page, title: str, description: str) -> str:
 
 def header(page: Page) -> str:
     s = page.lang.strings
-    home, features = Page(page.lang, "home"), Page(page.lang, "features")
+    home, features, download = (Page(page.lang, kind) for kind in ("home", "features", "download"))
     other = page.counterpart()
     current = lambda kind: ' aria-current="page"' if page.kind == kind else ""
     return f"""<a class="skip-link" href="#main">{inline(s["nav.skip"])}</a>
@@ -292,22 +329,23 @@ def header(page: Page) -> str:
 <a href="{page.lang.docs}">{inline(s["nav.docs"])}</a>
 <a href="{REPO}">{inline(s["nav.source"])}</a>
 <a href="{page.rel(other.path)}?lang={other.lang.code}" lang="{other.lang.code}" hreflang="{other.lang.code}">{inline(s["nav.language"])}</a>
-<a class="bar__download" href="{page.rel(home.path)}#download">{inline(s["nav.download"])}</a>
+<a class="bar__download" href="{page.rel(download.path)}"{current("download")}>{inline(s["nav.download"])}</a>
 </nav>
 </div></header>"""
 
 
 def footer(page: Page) -> str:
     s = page.lang.strings
-    home, features = Page(page.lang, "home"), Page(page.lang, "features")
+    home, features, download = (Page(page.lang, kind) for kind in ("home", "features", "download"))
     other = page.counterpart()
     return f"""<footer class="foot">
 <nav aria-label="{attr(s['footer.label'])}">
 <a href="{page.rel(home.path)}">{inline(s["nav.home"])}</a>
 <a href="{page.rel(features.path)}">{inline(s["nav.features"])}</a>
+<a href="{page.rel(download.path)}">{inline(s["nav.download"])}</a>
 <a href="{page.lang.docs}">{inline(s["nav.docs"])}</a>
 <a href="{REPO}">{inline(s["nav.source"])}</a>
-<a href="{REPO}/issues">{inline(s["footer.issues"])}</a>
+<a href="{ISSUES}">{inline(s["footer.issues"])}</a>
 <a href="{LICENSE}">{inline(s["footer.license"])}</a>
 <a href="{page.rel(features.path)}#credits">{inline(s["footer.credits"])}</a>
 <a href="{page.rel(other.path)}?lang={other.lang.code}" lang="{other.lang.code}" hreflang="{other.lang.code}">{inline(s["nav.language"])}</a>
@@ -335,21 +373,70 @@ def document(page: Page, title: str, description: str, body: str) -> str:
 def home_page(page: Page) -> str:
     s = page.lang.strings
     t = lambda key: inline(s[key])
-    features = Page(page.lang, "features")
+    features, download = Page(page.lang, "features"), Page(page.lang, "download")
+    preview = ""
+    if PREVIEW:
+        preview = f'<p class="preview-note">{t("home.preview")} <a href="{page.rel(download.path)}#preview">{t("home.preview.link")}</a></p>'
     body = f"""<section class="hero">
 <h1><img src="{page.rel('/assets/icon-180.png')}" width="68" height="68" alt="">Alcedo Studio</h1>
 <p class="hero__tagline">{t("home.tagline")}</p>
-<p class="hero__release">{t("home.release")} <a href="{RELEASES}">{t("home.release.notes")}</a></p>
+<p class="hero__release">{t("home.release")} <a href="{STABLE_NOTES}">{t("home.release.notes")}</a></p>
 <div class="actions" id="download">
-<a class="action action--primary" href="{DOWNLOAD['windows']}">{ICONS["download"]}<span><b>{t("home.download.windows")}</b><small>{t("home.download.windows.note")}</small></span></a>
-<a class="action action--primary" href="{DOWNLOAD['mac']}">{ICONS["download"]}<span><b>{t("home.download.mac")}</b><small>{t("home.download.mac.note")}</small></span></a>
+<a class="action action--primary" href="{DOWNLOAD['windows']}">{os_icon("windows")}<span><b>{t("home.download.windows")}</b><small>{t("home.download.windows.note")}</small></span></a>
+<a class="action action--primary" href="{DOWNLOAD['mac']}">{os_icon("apple")}<span><b>{t("home.download.mac")}</b><small>{t("home.download.mac.note")}</small></span></a>
 <a class="action" href="{page.lang.docs}">{ICONS["docs"]}<span><b>{t("home.docs")}</b><small>{t("home.docs.note")}</small></span></a>
 <a class="action" href="{REPO}">{ICONS["source"]}<span><b>{t("home.source")}</b><small>{t("home.source.note")}</small></span></a>
 </div>
-<p class="more"><span>{t("home.checksums")}: <a href="{CHECKSUMS['windows']}">Windows</a> · <a href="{CHECKSUMS['mac']}">macOS</a></span><a href="{RELEASES}">{t("home.older")}</a><a href="{page.rel(features.path)}">{t("home.features")}</a><a href="{CLI_REFERENCE}">{t("home.cli")}</a></p>
+{preview}
+<p class="more"><a href="{page.rel(download.path)}">{t("home.all")}</a><span>{t("home.checksums")}: <a href="{CHECKSUMS['windows']}">Windows</a> <a href="{CHECKSUMS['mac']}">macOS</a></span><a href="{RELEASES}">{t("home.older")}</a><a href="{page.rel(features.path)}">{t("home.features")}</a><a href="{CLI_REFERENCE}">{t("home.cli")}</a></p>
 <figure class="shot">{picture(page, "home", s["home.screenshot.alt"], "(min-width: 1760px) 1712px, calc(100vw - 48px)", eager=True)}<figcaption>{t("home.screenshot.caption")}</figcaption></figure>
 </section>"""
     return document(page, s["home.meta.title"], s["home.meta.description"], body)
+
+
+def platform(os: str, href: str, title: str, note: str) -> str:
+    return f'<a class="action action--primary" href="{href}">{os_icon(OS[os])}<span><b>{title}</b><small>{note}</small></span></a>'
+
+
+def download_page(page: Page) -> str:
+    s = page.lang.strings
+    t = lambda key: inline(s[key])
+    stable = f"""<section class="channel" id="stable" aria-labelledby="stable-title">
+<h2 id="stable-title">{t("download.stable.title")}</h2>
+<div class="platforms">
+{platform("windows", DOWNLOAD["windows"], t("download.stable.windows"), t("download.stable.windows.note"))}
+{platform("mac", DOWNLOAD["mac"], t("download.stable.mac"), t("download.stable.mac.note"))}
+<p class="platform-missing">{os_icon("linux")}<span><b>{t("download.stable.linux")}</b><small>{t("download.stable.linux.note")}</small></span></p>
+</div>
+<p class="channel__links"><span>{t("download.checksums")}: <a href="{CHECKSUMS['windows']}">Windows</a> <a href="{CHECKSUMS['mac']}">macOS</a></span><a href="{STABLE_NOTES}">{t("download.notes")}</a></p>
+</section>"""
+    if not PREVIEW:
+        channels = stable
+    else:
+        names = {"windows": "Windows", "mac": "macOS", "linux": "Linux"}
+        sums = "".join(
+            f'<div><dt>{PREVIEW["download"][k].rsplit("/", 1)[1]}</dt><dd><code>{PREVIEW["sha256"][k]}</code></dd></div>'
+            for k in names)
+        notes = "".join(f"<li>{t(f'download.preview.note.{k}')}</li>" for k in ("update", "vulkan", "look", "linux", "report"))
+        preview = f"""<section class="channel" id="preview" aria-labelledby="preview-title">
+<h2 id="preview-title">{t("download.preview.title")}</h2>
+<div class="platforms">
+{"".join(platform(k, PREVIEW["download"][k], t(f"download.preview.{k}"), t(f"download.preview.{k}.note")) for k in names)}
+</div>
+<h3>{t("download.preview.notes.title")}</h3>
+<ul class="channel__notes">{notes}</ul>
+<details class="sums"><summary>{t("download.checksums")}</summary><dl>{sums}</dl></details>
+<p class="channel__links"><a href="{PREVIEW["notes"]}">{t("download.notes")}</a></p>
+</section>"""
+        channels = stable + "\n" + preview
+    body = f"""<section class="download">
+<h1 class="page-title">{t("download.title")}</h1>
+<div class="channels">
+{channels}
+</div>
+<p class="download__older">{t("download.older")}</p>
+</section>"""
+    return document(page, s["download.meta.title"], s["download.meta.description"], body)
 
 
 SIZES = "(max-width: 960px) 100vw, 72vw"
@@ -412,9 +499,9 @@ def not_found_page() -> str:
 <header class="bar"><div class="bar__in"><a class="brand" href="/"><img src="/assets/icon-180.png" width="30" height="30" alt="">Alcedo Studio</a></div></header>
 <main id="main" class="not-found">
 <section><h1>{inline(en["notfound.title"])}</h1><p>{inline(en["notfound.text"])}</p>
-<p><a href="/">{inline(en["nav.home"])}</a> · <a href="/features/">{inline(en["nav.features"])}</a></p></section>
+<p><a href="/">{inline(en["nav.home"])}</a> <a href="/features/">{inline(en["nav.features"])}</a> <a href="/download/">{inline(en["nav.download"])}</a></p></section>
 <section lang="zh-CN"><h2>{inline(zh["notfound.title"])}</h2><p>{inline(zh["notfound.text"])}</p>
-<p><a href="/zh-cn/">{inline(zh["nav.home"])}</a> · <a href="/zh-cn/features/">{inline(zh["nav.features"])}</a></p></section>
+<p><a href="/zh-cn/">{inline(zh["nav.home"])}</a> <a href="/zh-cn/features/">{inline(zh["nav.features"])}</a> <a href="/zh-cn/download/">{inline(zh["nav.download"])}</a></p></section>
 </main>
 </body>
 </html>
@@ -425,7 +512,7 @@ def not_found_page() -> str:
 
 def sitemap() -> str:
     urls = []
-    for kind in ("home", "features"):
+    for kind in KINDS:
         for code in ("en", "zh-CN"):
             page = Page(LANGS[code], kind)
             links = "".join(
@@ -448,6 +535,22 @@ def features_markdown(lang: Lang) -> str:
     return "\n".join(out)
 
 
+def preview_txt() -> str:
+    if not PREVIEW:
+        return ""
+    v, d = PREVIEW["version"], PREVIEW["download"]
+    return f"""
+## Preview
+
+Alcedo Studio {v} Preview, published on {PREVIEW["date"]}, is an early build for testing. It is not offered through the in-app update, and {VERSION} is still the stable version. It adds the first Linux build (x86_64 AppImage, Vulkan 1.3, experimental).
+
+- [Windows installer]({d['windows']}): {v} Preview, .exe
+- [macOS installer]({d['mac']}): {v} Preview, .dmg for Apple Silicon
+- [Linux AppImage]({d['linux']}): {v} Preview, x86_64
+- [Release notes and SHA-256 checksums]({PREVIEW['notes']})
+"""
+
+
 def llms_txt() -> str:
     s = LANGS["en"].strings
     return f"""# Alcedo Studio
@@ -463,7 +566,8 @@ Alcedo Studio runs on Windows 10 or 11 (x64; CUDA or OpenCL) and on Apple Silico
 - [SHA-256 checksums for Windows]({CHECKSUMS['windows']})
 - [SHA-256 checksums for macOS]({CHECKSUMS['mac']})
 - [Release notes and older versions]({RELEASES})
-
+- [All downloads]({ORIGIN}/download/)
+{preview_txt()}
 ## Documentation
 
 - [Feature list]({ORIGIN}/features/): all features of the current version
@@ -492,6 +596,7 @@ def outputs() -> dict[Path, str]:
     for lang in LANGS.values():
         files[Page(lang, "home").file] = home_page(Page(lang, "home"))
         files[Page(lang, "features").file] = features_page(Page(lang, "features"))
+        files[Page(lang, "download").file] = download_page(Page(lang, "download"))
     files[SITE / "404.html"] = not_found_page()
     files[SITE / "sitemap.xml"] = sitemap()
     files[SITE / "llms.txt"] = llms_txt()

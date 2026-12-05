@@ -8,7 +8,7 @@
     "directory": "./site",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/", "/features/", "/zh-cn/", "/zh-cn/features/"]
+    "run_worker_first": ["/", "/features/", "/download/", "/zh-cn/", "/zh-cn/features/", "/zh-cn/download/"]
   },
   "observability": {
     "enabled": true,

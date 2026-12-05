@@ -1,6 +1,6 @@
 // Language routing for the static site.
 //
-// The four HTML entry pages reach this Worker (see run_worker_first in
+// The HTML entry pages reach this Worker (see run_worker_first in
 // wrangler.jsonc). Other files use static assets.
 //
 // 1. `?lang=en|zh-CN` comes from the on-page language switcher. It stores the
@@ -18,6 +18,7 @@ const ONE_YEAR = 60 * 60 * 24 * 365;
 const PAGES = {
   "/": "/zh-cn/",
   "/features/": "/zh-cn/features/",
+  "/download/": "/zh-cn/download/",
 };
 
 function localeOfPath(pathname) {
