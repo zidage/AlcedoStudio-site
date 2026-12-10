@@ -99,6 +99,7 @@ code {
 
 /* Home page: one line about the preview */
 .preview-note { margin: 18px 0 0; color: var(--soft); font-size: 14.5px; }
+.update-warning { max-width: 760px; margin: 18px auto 0; color: var(--soft); font-size: 14.5px; }
 
 .more span a + a, .channel__links span a + a { margin-left: 12px; }
 
@@ -160,6 +161,7 @@ h1.page-title { margin: 0 0 6px; color: var(--head); font-size: 40px; line-heigh
 .download { max-width: 1240px; margin: 0 auto; padding: 56px 24px 64px; }
 .channels { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; margin: 28px 0 0; align-items: start; }
 .channel { padding: 28px 28px 22px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .025); }
+.channel:only-child { max-width: 760px; }
 .channel h2 { margin: 0 0 18px; color: var(--head); font-size: 26px; line-height: 1.25; font-weight: 650; }
 .channel h3 { margin: 22px 0 4px; color: var(--head); font-size: 15px; font-weight: 600; }
 .platforms { display: grid; gap: 10px; }

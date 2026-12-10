@@ -28,45 +28,42 @@ COPY = ROOT / "copy"
 ORIGIN = "https://aoraw.org"
 
 # Update these together for each release (and the date in home.release in copy/*.md).
-VERSION = "0.3.7"
-RELEASE_DATE = "2026-11-26"
-UPDATED = "2026-12-05"  # sitemap lastmod
-BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3010"
-DOWNLOAD = {
-    "windows": f"{BUILDS}/windows-x86_64/AlcedoStudio-0.3.7-Windows-AMD64.exe",
-    "mac": f"{BUILDS}/macos-arm64/AlcedoStudio-0.3.7-Darwin-arm64.dmg",
-}
-CHECKSUMS = {
-    "windows": f"{BUILDS}/windows-x86_64/SHA256SUMS-windows-x86_64.txt",
-    "mac": f"{BUILDS}/macos-arm64/SHA256SUMS-macos-arm64.txt",
-}
+VERSION = "0.3.8"
+RELEASE_DATE = "2026-12-10"
+UPDATED = "2026-12-10"  # sitemap lastmod
+BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3016"
 
 REPO = "https://github.com/zidage/AlcedoStudio"
 RELEASES = f"{REPO}/releases"
 ISSUES = f"{REPO}/issues"
 STABLE_NOTES = f"{RELEASES}/tag/v{VERSION}"
 
+# Windows and macOS come from the update server; the Linux AppImage only from GitHub Releases.
+DOWNLOAD = {
+    "windows": f"{BUILDS}/windows-x86_64/AlcedoStudio-0.3.8-Windows-AMD64.exe",
+    "mac": f"{BUILDS}/macos-arm64/AlcedoStudio-0.3.8-Darwin-arm64.dmg",
+    "linux": f"{RELEASES}/download/v{VERSION}/AlcedoStudio-0.3.8-Linux-x86_64.AppImage",
+}
+CHECKSUMS = {
+    "windows": f"{BUILDS}/windows-x86_64/SHA256SUMS-windows-x86_64.txt",
+    "mac": f"{BUILDS}/macos-arm64/SHA256SUMS-macos-arm64.txt",
+}
+# SHA-256 of each file: the SHA256SUMS files above and, for Linux, the release notes.
+SHA256 = {
+    "windows": "b619b63365fc027345b0e6b8a925014dbe6dcad8bd7b1f6059ad6d94b19340aa",
+    "mac": "2abeb28e4bebc2257e169a35a0c6af5897e6e3ffd490721b4763b94bbd09e332",
+    "linux": "fa3fda02d4e874c1f3d293cf2eced9b328f63240d455a6819b4a73199208e955",
+}
+# The last release with CUDA, OpenCL, and Metal, for GPUs without Vulkan 1.3 ({legacy} in the copy).
+LEGACY = f"{RELEASES}/tag/v0.3.8-preview"
+
 # The preview on GitHub Releases, shown beside the stable version on the download page and
 # announced on the home page. It is not offered through the in-app update. Set PREVIEW = None when
 # there is no preview (for example once the final version is out).
-PREVIEW_TAG = "v0.3.8-preview"
-PREVIEW_FILES = f"{RELEASES}/download/{PREVIEW_TAG}"
-PREVIEW: dict | None = {
-    "version": "0.3.8",
-    "date": "2026-12-03",
-    "notes": f"{RELEASES}/tag/{PREVIEW_TAG}",
-    "download": {
-        "windows": f"{PREVIEW_FILES}/AlcedoStudio-0.3.8-Windows-AMD64.exe",
-        "mac": f"{PREVIEW_FILES}/AlcedoStudio-0.3.8-Darwin-arm64.dmg",
-        "linux": f"{PREVIEW_FILES}/AlcedoStudio-0.3.8-Linux-x86_64.AppImage",
-    },
-    # SHA-256 of each file, from the release notes.
-    "sha256": {
-        "windows": "549713524b75193c3f43fd86fa7f1adc12bca751901256f9aeef80fadddd00d3",
-        "mac": "2b4254a0ae6e94c92ef64df005f67ce04c6b2f35d0e315ed689a8a277b5083a0",
-        "linux": "99ea8478ce41db139232a131251dbff6d91677e1c0e7586c0240f9978409156c",
-    },
-}
+PREVIEW: dict | None = None
+# Example: {"version": "0.3.9", "date": "YYYY-MM-DD", "notes": <release page>,
+#           "download": {"windows": ..., "mac": ..., "linux": ...}, "sha256": {<same keys>: ...}}
+# with the strings download.preview.* and home.preview, home.preview.link in copy/*.md.
 LICENSE = f"{REPO}/blob/main/LICENSE"
 CLI_REFERENCE = "https://github.com/zidage/alcedo-skills/blob/main/skills/alcedo/references/README.md"
 
@@ -131,6 +128,7 @@ def parse_copy(lang: Lang) -> None:
 
 def fill(text: str) -> str:
     text = text.replace("{version}", VERSION).replace("{releases}", RELEASES).replace("{issues}", ISSUES)
+    text = text.replace("{legacy}", LEGACY)
     return text.replace("{preview}", PREVIEW["version"]) if PREVIEW else text
 
 
@@ -240,13 +238,13 @@ def structured_data(page: Page, title: str, description: str) -> str:
             "url": home.url,
             "applicationCategory": "MultimediaApplication",
             "applicationSubCategory": plain(s["home.tagline"]),
-            "operatingSystem": "Windows 10, Windows 11, macOS 13.3 or later (Apple Silicon)",
+            "operatingSystem": "Windows 10, Windows 11, macOS 13.3 or later (Apple Silicon), Linux (x86_64)",
             "softwareVersion": VERSION,
             "datePublished": RELEASE_DATE,
-            "downloadUrl": [DOWNLOAD["windows"], DOWNLOAD["mac"]],
+            "downloadUrl": [DOWNLOAD["windows"], DOWNLOAD["mac"], DOWNLOAD["linux"]],
             "releaseNotes": STABLE_NOTES,
             "softwareHelp": {"@type": "CreativeWork", "url": lang.docs},
-            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "license": "https://www.apache.org/licenses/LICENSE-2.0",
             "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
             "image": f"{ORIGIN}/assets/icon-512.png",
@@ -260,7 +258,7 @@ def structured_data(page: Page, title: str, description: str) -> str:
             "name": "Alcedo Studio source code",
             "codeRepository": REPO,
             "programmingLanguage": ["C++", "QML"],
-            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "license": "https://www.apache.org/licenses/LICENSE-2.0",
             "targetProduct": {"@id": app_id},
         }
         graph = [website, app, code]
@@ -384,11 +382,13 @@ def home_page(page: Page) -> str:
 <div class="actions" id="download">
 <a class="action action--primary" href="{DOWNLOAD['windows']}">{os_icon("windows")}<span><b>{t("home.download.windows")}</b><small>{t("home.download.windows.note")}</small></span></a>
 <a class="action action--primary" href="{DOWNLOAD['mac']}">{os_icon("apple")}<span><b>{t("home.download.mac")}</b><small>{t("home.download.mac.note")}</small></span></a>
+<a class="action action--primary" href="{DOWNLOAD['linux']}">{os_icon("linux")}<span><b>{t("home.download.linux")}</b><small>{t("home.download.linux.note")}</small></span></a>
 <a class="action" href="{page.lang.docs}">{ICONS["docs"]}<span><b>{t("home.docs")}</b><small>{t("home.docs.note")}</small></span></a>
 <a class="action" href="{REPO}">{ICONS["source"]}<span><b>{t("home.source")}</b><small>{t("home.source.note")}</small></span></a>
 </div>
+<p class="update-warning">{t("home.warning")} <a href="{page.rel(download.path)}#before-update">{t("home.warning.link")}</a></p>
 {preview}
-<p class="more"><a href="{page.rel(download.path)}">{t("home.all")}</a><span>{t("home.checksums")}: <a href="{CHECKSUMS['windows']}">Windows</a> <a href="{CHECKSUMS['mac']}">macOS</a></span><a href="{RELEASES}">{t("home.older")}</a><a href="{page.rel(features.path)}">{t("home.features")}</a><a href="{CLI_REFERENCE}">{t("home.cli")}</a></p>
+<p class="more"><a href="{page.rel(download.path)}">{t("home.all")}</a><span>{t("home.checksums")}: <a href="{CHECKSUMS['windows']}">Windows</a> <a href="{CHECKSUMS['mac']}">macOS</a> <a href="{page.rel(download.path)}#checksums">Linux</a></span><a href="{RELEASES}">{t("home.older")}</a><a href="{page.rel(features.path)}">{t("home.features")}</a><a href="{CLI_REFERENCE}">{t("home.cli")}</a></p>
 <figure class="shot">{picture(page, "home", s["home.screenshot.alt"], "(min-width: 1760px) 1712px, calc(100vw - 48px)", eager=True)}<figcaption>{t("home.screenshot.caption")}</figcaption></figure>
 </section>"""
     return document(page, s["home.meta.title"], s["home.meta.description"], body)
@@ -401,23 +401,27 @@ def platform(os: str, href: str, title: str, note: str) -> str:
 def download_page(page: Page) -> str:
     s = page.lang.strings
     t = lambda key: inline(s[key])
+    names = {"windows": "Windows", "mac": "macOS", "linux": "Linux"}
+    notes = "".join(f"<li>{t(k)}</li>" for k in s if k.startswith("download.stable.note."))
+    sums = "".join(
+        f'<div><dt>{DOWNLOAD[k].rsplit("/", 1)[1]}</dt><dd><code>{SHA256[k]}</code></dd></div>' for k in names)
     stable = f"""<section class="channel" id="stable" aria-labelledby="stable-title">
 <h2 id="stable-title">{t("download.stable.title")}</h2>
 <div class="platforms">
-{platform("windows", DOWNLOAD["windows"], t("download.stable.windows"), t("download.stable.windows.note"))}
-{platform("mac", DOWNLOAD["mac"], t("download.stable.mac"), t("download.stable.mac.note"))}
-<p class="platform-missing">{os_icon("linux")}<span><b>{t("download.stable.linux")}</b><small>{t("download.stable.linux.note")}</small></span></p>
+{"".join(platform(k, DOWNLOAD[k], t(f"download.stable.{k}"), t(f"download.stable.{k}.note")) for k in names)}
 </div>
-<p class="channel__links"><span>{t("download.checksums")}: <a href="{CHECKSUMS['windows']}">Windows</a> <a href="{CHECKSUMS['mac']}">macOS</a></span><a href="{STABLE_NOTES}">{t("download.notes")}</a></p>
+<h3 id="before-update">{t("download.stable.notes.title")}</h3>
+<ul class="channel__notes">{notes}</ul>
+<details class="sums" id="checksums"><summary>{t("download.checksums")}</summary><dl>{sums}</dl></details>
+<p class="channel__links"><a href="{STABLE_NOTES}">{t("download.notes")}</a></p>
 </section>"""
     if not PREVIEW:
         channels = stable
     else:
-        names = {"windows": "Windows", "mac": "macOS", "linux": "Linux"}
         sums = "".join(
             f'<div><dt>{PREVIEW["download"][k].rsplit("/", 1)[1]}</dt><dd><code>{PREVIEW["sha256"][k]}</code></dd></div>'
             for k in names)
-        notes = "".join(f"<li>{t(f'download.preview.note.{k}')}</li>" for k in ("update", "vulkan", "look", "linux", "report"))
+        notes = "".join(f"<li>{t(k)}</li>" for k in s if k.startswith("download.preview.note."))
         preview = f"""<section class="channel" id="preview" aria-labelledby="preview-title">
 <h2 id="preview-title">{t("download.preview.title")}</h2>
 <div class="platforms">
@@ -542,7 +546,7 @@ def preview_txt() -> str:
     return f"""
 ## Preview
 
-Alcedo Studio {v} Preview, published on {PREVIEW["date"]}, is an early build for testing. It is not offered through the in-app update, and {VERSION} is still the stable version. It adds the first Linux build (x86_64 AppImage, Vulkan 1.3, experimental).
+Alcedo Studio {v} Preview, published on {PREVIEW["date"]}, is an early build for testing. It is not offered through the in-app update, and {VERSION} is still the stable version.
 
 - [Windows installer]({d['windows']}): {v} Preview, .exe
 - [macOS installer]({d['mac']}): {v} Preview, .dmg for Apple Silicon
@@ -555,14 +559,15 @@ def llms_txt() -> str:
     s = LANGS["en"].strings
     return f"""# Alcedo Studio
 
-> {plain(s["home.meta.description"])} Current version: {VERSION}, released on {RELEASE_DATE}. License: GPL-3.0.
+> {plain(s["home.meta.description"])} Current version: {VERSION}, released on {RELEASE_DATE}. License: Apache-2.0.
 
-Alcedo Studio runs on Windows 10 or 11 (x64; CUDA or OpenCL) and on Apple Silicon Macs with macOS 13.3 or later (Metal).
+Alcedo Studio runs on Windows 10 or 11 (x64), on Apple Silicon Macs with macOS 13.3 or later, and on x86_64 Linux (experimental AppImage). All three render with Vulkan 1.3. For a GPU without Vulkan 1.3, use the 0.3.8 Preview, the last version with CUDA, OpenCL, and Metal: {LEGACY}
 
 ## Download
 
 - [Windows installer]({DOWNLOAD['windows']}): Alcedo Studio {VERSION}, .exe
 - [macOS installer]({DOWNLOAD['mac']}): Alcedo Studio {VERSION}, .dmg for Apple Silicon
+- [Linux AppImage]({DOWNLOAD['linux']}): Alcedo Studio {VERSION}, x86_64, experimental, SHA-256 {SHA256['linux']}
 - [SHA-256 checksums for Windows]({CHECKSUMS['windows']})
 - [SHA-256 checksums for macOS]({CHECKSUMS['mac']})
 - [Release notes and older versions]({RELEASES})
@@ -578,7 +583,7 @@ Alcedo Studio runs on Windows 10 or 11 (x64; CUDA or OpenCL) and on Apple Silico
 ## Source code
 
 - [GitHub repository]({REPO})
-- [License: GPL-3.0]({LICENSE})
+- [License: Apache-2.0]({LICENSE})
 
 ## Optional
 
