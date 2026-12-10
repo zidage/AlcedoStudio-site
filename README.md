@@ -27,7 +27,8 @@ The site is HTML and CSS only; it has no scripts besides JSON-LD.
 - `/features/` and `/zh-cn/features/`: every feature by area. Each area has a screenshot,
   a one-sentence summary, and a list of facts.
 - `/download/` and `/zh-cn/download/`: the stable version and, when there is one, the
-  preview, side by side, with the downloads for each platform and the checksums.
+  preview, side by side, with the downloads for each platform, the notes to read before
+  updating, and the checksums.
 
 ## Changing the text
 
@@ -112,16 +113,19 @@ Canonical, `hreflang`, Open Graph, JSON-LD, robots, and sitemap use
 ## Download links
 
 The download and SHA-256 links are maintained by hand. For each release, set `VERSION`,
-`RELEASE_DATE`, `UPDATED`, `BUILDS`, `DOWNLOAD`, and `CHECKSUMS` at the top of
-`scripts/build_pages.py`, update the date in `home.release` in `copy/*.md`, and run
-`python scripts/build_pages.py`. The Windows link is the .exe installer and the macOS
-link is the .dmg (not the updater ZIP). `npm run verify` requires a .exe and a .dmg link
-on the home and download pages and checks that every download link responds.
+`RELEASE_DATE`, `UPDATED`, `BUILDS`, `DOWNLOAD`, `CHECKSUMS`, and `SHA256` at the top of
+`scripts/build_pages.py`, update the date in `home.release` and the notes in
+`download.stable.note.*` in `copy/*.md`, and run `python scripts/build_pages.py`. The
+Windows link is the .exe installer and the macOS link is the .dmg (not the updater ZIP),
+both from the update server. The Linux AppImage is only on GitHub Releases, and its
+SHA-256 is in the release notes. `LEGACY` is the release page for GPUs without Vulkan 1.3
+(`{legacy}` in the copy). `npm run verify` requires a .exe and a .dmg link on the home and
+download pages and checks that every download link responds.
 
 A preview is published on GitHub Releases only; the in-app update does not offer it. Set
-`PREVIEW_TAG` and `PREVIEW` (version, date, release page, the three files, and their
-SHA-256 from the release notes) in `scripts/build_pages.py`, and update the notes in
-`download.preview.*` in `copy/*.md`. The home page then shows one line about the preview
+`PREVIEW` (version, date, release page, the three files, and their SHA-256 from the
+release notes) in `scripts/build_pages.py`, and add `home.preview`, `home.preview.link`,
+and the `download.preview.*` strings to `copy/*.md`. The home page then shows one line about the preview
 and the download page shows it beside the stable version. When the final version is out,
 set `PREVIEW = None`.
 
