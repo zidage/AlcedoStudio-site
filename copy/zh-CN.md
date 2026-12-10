@@ -70,8 +70,8 @@
 - home.older: 历史版本
 - home.features: 功能列表
 - home.cli: alcedo-cli 命令参考（英文）
-- home.screenshot.alt: Alcedo Studio 编辑器，打开了一张 Mesa Arch 的 RAW 照片，右侧是可选颜色和色轮
-- home.screenshot.caption: 照片：Arches National Park (Utah, USA)，作者 LaurentFromSF，来自 discuss.pixls.us，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)；在 Alcedo Studio 中编辑。
+- home.screenshot.alt: Alcedo Studio 编辑器，打开了一张草原上羊群的照片，左侧是导航器和矢量示波器卡片，右侧是影调和色调曲线面板
+- home.screenshot.caption: 照片：zidage；在 Alcedo Studio 中编辑。
 
 ## 下载页
 

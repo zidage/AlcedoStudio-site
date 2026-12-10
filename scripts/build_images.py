@@ -107,8 +107,8 @@ def build_card(lang: str, out_name: str, title_font: str, text_font: str, taglin
 
 
 def build_cards() -> None:
-    build_card("en", "social-card.png", "seguisb.ttf", "segoeui.ttf", "Modern RAW editor for Windows and macOS")
-    build_card("zh-CN", "social-card-zh.png", "seguisb.ttf", "msyh.ttc", "现代 RAW 修图软件，支持 Windows 和 macOS")
+    build_card("en", "social-card.png", "seguisb.ttf", "segoeui.ttf", "Modern RAW editor for Windows, macOS, and Linux")
+    build_card("zh-CN", "social-card-zh.png", "seguisb.ttf", "msyh.ttc", "现代 RAW 修图软件，支持 Windows、macOS 和 Linux")
 
 
 def main() -> int:

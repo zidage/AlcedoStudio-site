@@ -54,8 +54,8 @@ Review notes:
 - home.older: Older versions
 - home.features: Feature list
 - home.cli: alcedo-cli command reference
-- home.screenshot.alt: The Alcedo Studio editor, with a RAW photo of Mesa Arch, the selective color controls, and the color wheels
-- home.screenshot.caption: Photo: Arches National Park (Utah, USA) by LaurentFromSF, discuss.pixls.us, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Edited in Alcedo Studio.
+- home.screenshot.alt: The Alcedo Studio editor with the Chinese interface, a photo of sheep on a grassland, the Navigator and Vectorscope cards on the left, and the Tone and Tone Curve panels on the right
+- home.screenshot.caption: Photo: zidage. Edited in Alcedo Studio.
 
 ## Download page
 
