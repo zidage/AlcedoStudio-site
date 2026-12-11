@@ -17,6 +17,7 @@ import html
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -30,7 +31,7 @@ ORIGIN = "https://aoraw.org"
 # Update these together for each release (and the date in home.release in copy/*.md).
 VERSION = "0.3.8"
 RELEASE_DATE = "2026-12-10"
-UPDATED = "2026-12-10"  # sitemap lastmod
+UPDATED = "2026-12-11"  # sitemap lastmod
 BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3016"
 
 REPO = "https://github.com/zidage/AlcedoStudio"
@@ -67,10 +68,8 @@ PREVIEW: dict | None = None
 LICENSE = f"{REPO}/blob/main/LICENSE"
 CLI_REFERENCE = "https://github.com/zidage/alcedo-skills/blob/main/skills/alcedo/references/README.md"
 
-# Sections without a screenshot are plain text. The order of the sections comes from the copy.
-SHOT_IDS = ("home", "top", "raw", "nodes", "tools", "masks", "film", "luts", "engine", "library", "search", "history", "export")
 # Feature areas that go into the featureList of the structured data.
-FEATURE_LIST_SKIP = {"app", "requirements", "components", "credits"}
+FEATURE_LIST_SKIP = {"models", "app", "requirements", "components", "credits"}
 WIDTHS = (1280, 1920, 2560)
 
 
@@ -79,7 +78,7 @@ class Section:
     id: str
     title: str
     lead: str = ""
-    alt: str = ""
+    media: dict[int, list[str]] = field(default_factory=dict)
     rows: list[tuple[str, str | None, str]] = field(default_factory=list)
 
 
@@ -109,6 +108,8 @@ def parse_copy(lang: Lang) -> None:
     text = path.read_text(encoding="utf-8")
     if "待确认" in text.split("\n## ", 1)[1]:
         raise SystemExit(f"{path.name}: unconfirmed facts ([待确认]) must be resolved before building")
+    lang.strings.clear()
+    lang.sections.clear()
     current: Section | None = None
     for line in text.splitlines():
         if m := re.match(r"^### (\w+): (.+)$", line):
@@ -116,8 +117,8 @@ def parse_copy(lang: Lang) -> None:
             lang.sections.append(current)
         elif line.startswith("## "):
             current = None
-        elif current and line.startswith("> "):
-            current.alt = line[2:].strip()
+        elif current and line.startswith(("@shot ", "@media ", "@note ")):
+            current.media.setdefault(len(current.rows), []).append(line)
         elif current and (m := re.match(r"^- \*\*(.+?)\*\*\s*(?:[(（](\d+\.\d+\.\d+)[)）])?\s*[:：]\s*(.+)$", line)):
             current.rows.append((m[1], m[2], m[3]))
         elif not current and (m := re.match(r"^- ([a-z][\w.]+): (.+)$", line)):
@@ -194,18 +195,12 @@ def picture(page: Page, shot: str, alt: str, sizes: str, eager: bool = False) ->
     with Image.open(SITE / f"{base.lstrip('/')}-2560.avif") as im:
         width, height = im.size
     srcset = ", ".join(f"{page.rel(f'{base}-{w}.avif')} {w}w" for w in WIDTHS)
+    decorative = ' role="presentation"' if not alt else ""
     loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (
         f'<picture><source type="image/avif" srcset="{srcset}" sizes="{sizes}">'
-        f'<img src="{page.rel(f"{base}-1920.webp")}" width="{width}" height="{height}" alt="{attr(alt)}" {loading} decoding="async"></picture>'
+        f'<img src="{page.rel(f"{base}-1920.webp")}" width="{width}" height="{height}" alt="{attr(alt)}"{decorative} {loading} decoding="async"></picture>'
     )
-
-
-ICONS = {
-    "download": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>',
-    "docs": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>',
-    "source": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>',
-}
 
 
 def os_icon(name: str) -> str:
@@ -229,7 +224,7 @@ def structured_data(page: Page, title: str, description: str) -> str:
     website = {"@type": "WebSite", "@id": f"{ORIGIN}/#website", "name": "Alcedo Studio", "url": f"{ORIGIN}/",
                "inLanguage": ["en", "zh-CN"]}
     if page.kind == "home":
-        features = [f"{plain(x.title)}: {plain(x.lead)}" for x in lang.sections if x.id not in FEATURE_LIST_SKIP]
+        features = [plain(x.title) for x in lang.sections if x.id not in FEATURE_LIST_SKIP]
         app = {
             "@type": "SoftwareApplication",
             "@id": app_id,
@@ -284,8 +279,8 @@ def head(page: Page, title: str, description: str) -> str:
     return f"""<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d0e10">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <title>{t}</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{page.url}">
@@ -324,10 +319,10 @@ def header(page: Page) -> str:
 <a class="brand" href="{page.rel(home.path)}"><img src="{page.rel('/assets/icon-180.png')}" width="30" height="30" alt="">Alcedo Studio</a>
 <nav aria-label="{attr(s['nav.label'])}">
 <a href="{page.rel(features.path)}"{current("features")}>{inline(s["nav.features"])}</a>
+<a class="bar__download" href="{page.rel(download.path)}"{current("download")}>{inline(s["nav.download"])}</a>
 <a href="{page.lang.docs}">{inline(s["nav.docs"])}</a>
 <a href="{REPO}">{inline(s["nav.source"])}</a>
 <a href="{page.rel(other.path)}?lang={other.lang.code}" lang="{other.lang.code}" hreflang="{other.lang.code}">{inline(s["nav.language"])}</a>
-<a class="bar__download" href="{page.rel(download.path)}"{current("download")}>{inline(s["nav.download"])}</a>
 </nav>
 </div></header>"""
 
@@ -348,7 +343,6 @@ def footer(page: Page) -> str:
 <a href="{page.rel(features.path)}#credits">{inline(s["footer.credits"])}</a>
 <a href="{page.rel(other.path)}?lang={other.lang.code}" lang="{other.lang.code}" hreflang="{other.lang.code}">{inline(s["nav.language"])}</a>
 </nav>
-<p>{inline(s["footer.background"])}</p>
 <p>{inline(s["footer.copyright"])}</p>
 </footer>"""
 
@@ -375,23 +369,29 @@ def home_page(page: Page) -> str:
     preview = ""
     if PREVIEW:
         preview = f'<p class="preview-note">{t("home.preview")} <a href="{page.rel(download.path)}#preview">{t("home.preview.link")}</a></p>'
+    shot = picture(page, "home", s["home.screenshot.alt"], "130vw", eager=True)
+    panels = picture(page, "home", "", "130vw", eager=True)
+    actions = "".join(
+        f'<div><a class="action--primary" href="{DOWNLOAD[k]}">{os_icon(OS[k])}{t(f"home.download.{k}")}</a>'
+        f'<small>{t(f"home.download.{k}.note")}</small></div>' for k in OS)
     body = f"""<section class="hero">
-<h1><img src="{page.rel('/assets/icon-180.png')}" width="68" height="68" alt="">Alcedo Studio</h1>
-<p class="hero__tagline">{t("home.tagline")}</p>
-<p class="hero__release">{t("home.release")} <a href="{STABLE_NOTES}">{t("home.release.notes")}</a></p>
-<div class="actions" id="download">
-<a class="action action--primary" href="{DOWNLOAD['windows']}">{os_icon("windows")}<span><b>{t("home.download.windows")}</b><small>{t("home.download.windows.note")}</small></span></a>
-<a class="action action--primary" href="{DOWNLOAD['mac']}">{os_icon("apple")}<span><b>{t("home.download.mac")}</b><small>{t("home.download.mac.note")}</small></span></a>
-<a class="action action--primary" href="{DOWNLOAD['linux']}">{os_icon("linux")}<span><b>{t("home.download.linux")}</b><small>{t("home.download.linux.note")}</small></span></a>
-<a class="action" href="{page.lang.docs}">{ICONS["docs"]}<span><b>{t("home.docs")}</b><small>{t("home.docs.note")}</small></span></a>
-<a class="action" href="{REPO}">{ICONS["source"]}<span><b>{t("home.source")}</b><small>{t("home.source.note")}</small></span></a>
-</div>
-<p class="update-warning">{t("home.warning")} <a href="{page.rel(download.path)}#before-update">{t("home.warning.link")}</a></p>
+{shot}
+<div class="left" aria-hidden="true">{panels}</div>
+<div class="right" aria-hidden="true">{panels}</div>
+<div class="word"><h1>Alcedo Studio</h1><p>{t("home.tagline")}</p></div>
+</section>
+<section class="release" id="download">
+<div class="version"><p>{t("home.release")} <a href="{STABLE_NOTES}">{t("home.release.notes")}</a></p>
+<a href="{page.rel(features.path)}">{t("home.features")} →</a></div>
+<div class="actions">{actions}</div>
+<p class="warning">{t("home.warning")} <a href="{page.rel(download.path)}#before-update">{t("home.warning.link")}</a></p>
 {preview}
-<p class="more"><a href="{page.rel(download.path)}">{t("home.all")}</a><span>{t("home.checksums")}: <a href="{CHECKSUMS['windows']}">Windows</a> <a href="{CHECKSUMS['mac']}">macOS</a> <a href="{page.rel(download.path)}#checksums">Linux</a></span><a href="{RELEASES}">{t("home.older")}</a><a href="{page.rel(features.path)}">{t("home.features")}</a><a href="{CLI_REFERENCE}">{t("home.cli")}</a></p>
-<figure class="shot">{picture(page, "home", s["home.screenshot.alt"], "(min-width: 1760px) 1712px, calc(100vw - 48px)", eager=True)}<figcaption>{t("home.screenshot.caption")}</figcaption></figure>
+<nav class="more"><a href="{page.rel(download.path)}">{t("home.all")}</a>
+<a href="{page.rel(download.path)}#checksums">{t("home.checksums")}</a>
+<a href="{RELEASES}">{t("home.older")}</a><a href="{CLI_REFERENCE}">{t("home.cli")}</a></nav>
 </section>"""
     return document(page, s["home.meta.title"], s["home.meta.description"], body)
+
 
 
 def platform(os: str, href: str, title: str, note: str) -> str:
@@ -443,46 +443,69 @@ def download_page(page: Page) -> str:
     return document(page, s["download.meta.title"], s["download.meta.description"], body)
 
 
-SIZES = "(max-width: 960px) 100vw, 72vw"
+def media_block(page: Page, section: Section, directive: str) -> str:
+    kind, value = directive.split(" ", 1)
+    if kind == "@shot":
+        shot = picture(page, section.id, value, "(max-width: 800px) 92vw, 69vw", section.id == "raw")
+        tag = shot_tag(section.id, page.lang)
+        url = page.rel(f"/assets/shots/{section.id}-{tag}-1920.webp")
+        return f'<a class="screen" href="{url}">{shot}</a>'
+    if kind == "@note":
+        return f'<p class="source">{inline(value)}</p>'
+    layout, *fields = value.split(" | ")
+    if not re.fullmatch("[a-z]+", layout) or not fields or len(fields) % 2:
+        raise ValueError(directive)
+    figures = []
+    for filename, caption in zip(fields[::2], fields[1::2]):
+        if not re.fullmatch(r"[\w-]+\.(jpg|png|webp|svg)", filename):
+            raise ValueError(filename)
+        path = SITE / "assets" / "features" / filename
+        if path.suffix == ".svg":
+            root = ET.parse(path).getroot()
+            width, height = root.attrib["viewBox"].split()[2:]
+        else:
+            with Image.open(path) as im:
+                width, height = im.size
+        url = page.rel("/assets/features/" + filename)
+        figures.append(
+            f'<figure><a href="{url}"><img src="{url}" width="{width}" height="{height}" '
+            f'loading="lazy" decoding="async" alt="{attr(caption)}"></a>'
+            f'<figcaption>{inline(caption)}</figcaption></figure>')
+    return f'<div class="gallery {layout}">{"".join(figures)}</div>'
 
 
-def facts(section: Section) -> str:
-    rows = "".join(
-        f'<div><dt>{inline(term)}{f"<span class=since>{since}</span>" if since else ""}</dt><dd>{inline(text)}</dd></div>'
-        for term, since, text in section.rows
-    )
-    return f'<dl class="facts">{rows}</dl>'
-
-
-def section_head(section: Section) -> str:
-    return (f'<h2 class="section-title">{inline(section.title)}<a href="#{section.id}" aria-label="#">#</a></h2>'
-            f'<p class="lead">{inline(section.lead)}</p>')
+def feature_section(page: Page, section: Section) -> str:
+    s = page.lang.strings
+    parts = [f'<section id="{section.id}"><h2>{inline(section.title)}</h2>']
+    if section.lead:
+        parts.append(f'<p>{inline(section.lead)}</p>')
+    for index in range(len(section.rows) + 1):
+        for directive in section.media.get(index, []):
+            parts.append(media_block(page, section, directive))
+        if index == len(section.rows):
+            break
+        term, since, text = section.rows[index]
+        version = f" ({since})" if since else ""
+        parts.append(f'<div class="entry"><h3>{inline(term)}{version}</h3><p>{inline(text)}</p></div>')
+        if section.id == "raw" and index == 0:
+            parts.append(f'<div class="refs"><a href="{REPO}/blob/main/docs/supported_cameras.md">{inline(s["features.cameras"])}</a>'
+                         f'<a href="{REPO}/blob/main/docs/supported_raw_formats.md">{inline(s["features.formats"])}</a></div>')
+        if section.id == "cli" and index == 0:
+            parts.append(f'<div class="refs"><a href="{CLI_REFERENCE}">{inline(s["home.cli"])}</a></div>')
+    parts.append("</section>")
+    return "\n".join(parts)
 
 
 def features_page(page: Page) -> str:
     s = page.lang.strings
-    t = lambda key: inline(s[key])
-    toc = "".join(f'<li><a href="#{x.id}">{inline(x.title)}</a></li>' for x in page.lang.sections)
-    parts = [f"""<section class="split split--top">
-<div class="split__text"><h1 class="page-title">{t("features.title")}</h1><p class="lead">{t("features.summary")}</p>
-<nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">{t("features.contents")}</h2><ol>{toc}</ol></nav></div>
-<div class="split__media">{picture(page, "top", s["features.image.alt"], SIZES, eager=True)}</div>
-</section>"""]
-    flip = True
-    for section in page.lang.sections:
-        if section.id in SHOT_IDS:
-            if not section.alt:
-                raise SystemExit(f"{COPY_FILES[page.lang.code]}: section {section.id} has a screenshot but no '> ' description")
-            parts.append(
-                f'<section class="split{" split--flip" if flip else ""}" id="{section.id}">'
-                f'<div class="split__text">{section_head(section)}</div>'
-                f'<div class="split__media">{picture(page, section.id, section.alt, SIZES)}</div>'
-                f"{facts(section)}</section>")
-            flip = not flip
-        else:
-            parts.append(f'<section class="plain" id="{section.id}">{section_head(section)}{facts(section)}</section>')
-    title = s["features.meta.title"]
-    return document(page, title, s["features.meta.description"], "\n".join(parts))
+    links = "".join(f'<a href="#{x.id}">{inline(x.title)}</a>' for x in page.lang.sections)
+    sections = "\n".join(feature_section(page, x) for x in page.lang.sections)
+    body = f"""<div class="catalog">
+<aside><h1>{inline(s["features.title"])}</h1><nav aria-label="{attr(s["features.contents"])}">{links}</nav></aside>
+<div class="read">{sections}</div>
+</div>"""
+    return document(page, s["features.meta.title"], s["features.meta.description"], body)
+
 
 
 def not_found_page() -> str:
@@ -492,7 +515,7 @@ def not_found_page() -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <title>{attr(en["notfound.title"])} | Alcedo Studio</title>
 <!-- Root-relative URLs: this page is served for missing paths at any depth. -->
@@ -533,10 +556,12 @@ def features_markdown(lang: Lang) -> str:
     out = [f"# {plain(s['features.meta.title'])}", "", plain(s["features.summary"]), "",
            f"Source: {Page(lang, 'features').url}", ""]
     for x in lang.sections:
-        out += [f"## {fill(x.title)}", "", fill(x.lead), ""]
+        out += [f"## {fill(x.title)}", ""]
+        if x.lead:
+            out += [fill(x.lead), ""]
         out += [f"- **{fill(term)}**{f' ({since})' if since else ''}: {fill(text)}" for term, since, text in x.rows]
         out.append("")
-    return "\n".join(out)
+    return "\n".join(out).replace(Page(lang, "features").rel("/assets/"), ORIGIN + "/assets/")
 
 
 def preview_txt() -> str:
@@ -598,6 +623,9 @@ def outputs() -> dict[Path, str]:
     for lang in LANGS.values():
         parse_copy(lang)
     files: dict[Path, str] = {}
+    layouts = [[(x.id, list(x.media)) for x in lang.sections] for lang in LANGS.values()]
+    if layouts[0] != layouts[1]:
+        raise SystemExit("Feature sections and media positions must match in both languages")
     for lang in LANGS.values():
         files[Page(lang, "home").file] = home_page(Page(lang, "home"))
         files[Page(lang, "features").file] = features_page(Page(lang, "features"))

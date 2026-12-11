@@ -24,8 +24,8 @@ The site is HTML and CSS only; it has no scripts besides JSON-LD.
 
 - `/` and `/zh-cn/`: name, version and release date, the download, documentation, and
   source code links, and one screenshot of the editor.
-- `/features/` and `/zh-cn/features/`: every feature by area. Each area has a screenshot,
-  a one-sentence summary, and a list of facts.
+- `/features/` and `/zh-cn/features/`: every feature by area. The section index links to
+  camera support, editing tools, visual comparisons, requirements and credits.
 - `/download/` and `/zh-cn/download/`: the stable version and, when there is one, the
   preview, side by side, with the downloads for each platform, the notes to read before
   updating, and the checksums.
@@ -39,6 +39,17 @@ The site is HTML and CSS only; it has no scripts besides JSON-LD.
 3. Run `python scripts/build_pages.py` and commit the copy and the generated files.
 
 `npm run verify` fails when `site/` is out of date with `copy/`.
+
+## Feature illustrations
+
+Keep the same section IDs and media positions in both languages. Use `@shot` and
+localized alt text for an editor screenshot. For other illustrations use
+`@media layout | filename | caption`, repeating filename and caption pairs for
+comparisons. Place the files in `site/assets/features/`. Use `@note` for sources.
+The image sets come from the 0.3.4, 0.3.5, 0.3.7 and 0.3.8 release posters.
+The CIE chart includes AP1 and the three output gamuts. The ALDRT curve uses
+100 cd/m² peak, 10 cd/m² middle gray and contrast 1.2.
+Keep the Manrope font and its OFL license together in `site/assets/`.
 
 ## Changing the screenshots
 

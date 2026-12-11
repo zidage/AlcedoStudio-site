@@ -49,6 +49,8 @@ REQUIRED_FILES = (
     "zh-cn/llms-full.txt",
     ".nojekyll",
     "assets/site.css",
+    "assets/manrope.ttf",
+    "assets/manrope-OFL.txt",
     "assets/social-card.png",
     "assets/social-card-zh.png",
     "assets/icon-32.png",
@@ -193,7 +195,7 @@ def check_html_page(page: Path) -> None:
             err(f"{rel}: canonical not under public origin: {m.group(1)}")
 
     # No scripts: the site is HTML and CSS only. JSON-LD blocks must parse.
-    for m in re.finditer(r"<script([^>]*)>(.*?)</script>", text, re.S):
+    for m in re.finditer(r"<script\b([^>]*)>(.*?)</script>", text, re.S):
         if 'type="application/ld+json"' not in m.group(1):
             err(f"{rel}: contains a script; the site uses HTML and CSS only")
             continue
@@ -202,13 +204,13 @@ def check_html_page(page: Path) -> None:
         except json.JSONDecodeError as exc:
             err(f"{rel}: JSON-LD does not parse: {exc}")
 
-    # Screenshots need a description; only decorative logos may have alt="".
-    for m in re.finditer(r"<img[^>]*>", text):
+    # Screenshots need a description; decorative copies of the hero are presentational.
+    for m in re.finditer(r"<img\b[^>]*>", text):
         tag = m.group(0)
-        alt = re.search(r'alt="([^"]*)"', tag)
+        alt = re.search(r'\balt="([^"]*)"', tag)
         if alt is None:
             err(f"{rel}: <img> without alt: {tag[:80]}")
-        elif not alt.group(1) and "/shots/" in tag:
+        elif not alt.group(1) and "/shots/" in tag and 'role="presentation"' not in tag:
             err(f"{rel}: screenshot without alt text: {tag[:80]}")
 
     if "待确认" in text:
