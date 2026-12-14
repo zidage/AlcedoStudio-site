@@ -170,6 +170,24 @@ figcaption { font-size: 14px; padding: 8px 0; color: #485569; }
 .sums { margin: 16px 0; font-size: 14px; overflow-wrap: anywhere; }
 .sums summary { cursor: pointer; }
 .sums dd { margin: 4px 0 12px; }
+/* Windows button with two builds: a details element, no script */
+.choice > summary { list-style: none; cursor: pointer; }
+.choice > summary::-webkit-details-marker { display: none; }
+.chev { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .15s; }
+.platforms .chev { margin-left: auto; }
+.platforms summary { justify-content: flex-start; padding: 12px 18px; }
+.choice[open] > summary { border-radius: 6px 6px 0 0; background: #074fb4; }
+.choice[open] .chev { transform: rotate(180deg); }
+.choice__menu { border: 1px solid #1263d8; border-top: 0; border-radius: 0 0 6px 6px; overflow: hidden; background: white; text-align: left; }
+.choice__menu a { display: flex; align-items: center; gap: 12px; padding: 11px 18px 11px 50px; color: var(--head); }
+.choice__menu a + a { border-top: 1px solid var(--line); }
+.choice__menu a:hover { background: #eef4fd; text-decoration: none; }
+.choice__menu b { display: block; font-weight: 650; }
+.choice__menu small { margin-top: 0; color: var(--muted); font-weight: 400; }
+.choice__menu .dl { margin-left: auto; width: 18px; height: 18px; flex: none; fill: none; stroke: #1263d8; stroke-width: 2; }
+.choice--float { position: relative; }
+.choice--float .choice__menu { position: absolute; left: 0; right: 0; top: 100%; z-index: 1; }
+.choice--float .choice__menu a { padding-left: 18px; }
 .not-found { padding: 80px var(--gutter); }
 .not-found section + section { margin-top: 48px; }
 .not-found a + a { margin-left: 18px; }
