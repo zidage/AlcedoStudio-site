@@ -59,6 +59,10 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 - download.stable.title: Alcedo Studio {version} Stable
 - download.stable.windows: Windows
 - download.stable.windows.note: Windows 10 or 11, x64, .exe installer
+- download.windows.official: Official
+- download.windows.official.note: {version}, build 3016
+- download.windows.hotfix: AMD GPU Hotfix
+- download.windows.hotfix.note: 0.3.8, build 3017
 - download.stable.mac: macOS
 - download.stable.mac.note: Apple Silicon, macOS 13.3 or later, .dmg
 - download.stable.linux: Linux

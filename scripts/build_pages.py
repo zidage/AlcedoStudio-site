@@ -58,6 +58,13 @@ SHA256 = {
 # The last release with CUDA, OpenCL, and Metal, for GPUs without Vulkan 1.3 ({legacy} in the copy).
 LEGACY = f"{RELEASES}/tag/v0.3.8-preview"
 
+# A Windows build for AMD GPUs, only on GitHub Releases and not in the in-app update. The Windows
+# button offers it beside the official build. Set HOTFIX = None to remove the choice.
+HOTFIX: dict | None = {
+    "download": f"{RELEASES}/download/v0.3.8-hotfix/AlcedoStudio-0.3.8-Windows-AMD64.exe",
+    "sha256": "17399d2c9594ee9f57738463a048476d5cb6ce9cfe3f3a53c70eca571028ae0f",
+}
+
 # The preview on GitHub Releases, shown beside the stable version on the download page and
 # announced on the home page. It is not offered through the in-app update. Set PREVIEW = None when
 # there is no preview (for example once the final version is out).
@@ -210,6 +217,18 @@ def os_icon(name: str) -> str:
 
 
 OS = {"windows": "windows", "mac": "apple", "linux": "linux"}
+CHEVRON = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+DOWNLOAD_ICON = '<svg class="dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>'
+
+
+def windows_choice(t, summary: str, summary_class: str, details_class: str = "choice") -> str:
+    """The Windows button opens the two Windows builds: official and AMD GPU Hotfix. No script."""
+    items = ((DOWNLOAD["windows"], "official"), (HOTFIX["download"], "hotfix"))
+    menu = "".join(
+        f'<a href="{href}"><span><b>{t(f"download.windows.{k}")}</b>'
+        f'<small>{t(f"download.windows.{k}.note")}</small></span>{DOWNLOAD_ICON}</a>' for href, k in items)
+    return (f'<details class="{details_class}"><summary class="{summary_class}">{summary}{CHEVRON}</summary>'
+            f'<div class="choice__menu">{menu}</div></details>')
 
 
 def json_ld(data: dict) -> str:
@@ -371,9 +390,14 @@ def home_page(page: Page) -> str:
         preview = f'<p class="preview-note">{t("home.preview")} <a href="{page.rel(download.path)}#preview">{t("home.preview.link")}</a></p>'
     shot = picture(page, "home", s["home.screenshot.alt"], "130vw", eager=True)
     panels = picture(page, "home", "", "130vw", eager=True)
+    def home_action(k: str) -> str:
+        if k == "windows" and HOTFIX:
+            return windows_choice(t, f'{os_icon(OS[k])}{t(f"home.download.{k}")}', "action--primary",
+                                  "choice choice--float")
+        return f'<a class="action--primary" href="{DOWNLOAD[k]}">{os_icon(OS[k])}{t(f"home.download.{k}")}</a>'
+
     actions = "".join(
-        f'<div><a class="action--primary" href="{DOWNLOAD[k]}">{os_icon(OS[k])}{t(f"home.download.{k}")}</a>'
-        f'<small>{t(f"home.download.{k}.note")}</small></div>' for k in OS)
+        f'<div>{home_action(k)}<small>{t(f"home.download.{k}.note")}</small></div>' for k in OS)
     body = f"""<section class="hero">
 {shot}
 <div class="left" aria-hidden="true">{panels}</div>
@@ -405,10 +429,21 @@ def download_page(page: Page) -> str:
     notes = "".join(f"<li>{t(k)}</li>" for k in s if k.startswith("download.stable.note."))
     sums = "".join(
         f'<div><dt>{DOWNLOAD[k].rsplit("/", 1)[1]}</dt><dd><code>{SHA256[k]}</code></dd></div>' for k in names)
+    if HOTFIX:
+        sums += (f'<div><dt>{HOTFIX["download"].rsplit("/", 1)[1]}, {t("download.windows.hotfix")}</dt>'
+                 f'<dd><code>{HOTFIX["sha256"]}</code></dd></div>')
+
+    def stable_platform(k: str) -> str:
+        title, note = t(f"download.stable.{k}"), t(f"download.stable.{k}.note")
+        if k == "windows" and HOTFIX:
+            return windows_choice(t, f"{os_icon(OS[k])}<span><b>{title}</b><small>{note}</small></span>",
+                                  "action action--primary")
+        return platform(k, DOWNLOAD[k], title, note)
+
     stable = f"""<section class="channel" id="stable" aria-labelledby="stable-title">
 <h2 id="stable-title">{t("download.stable.title")}</h2>
 <div class="platforms">
-{"".join(platform(k, DOWNLOAD[k], t(f"download.stable.{k}"), t(f"download.stable.{k}.note")) for k in names)}
+{"".join(stable_platform(k) for k in names)}
 </div>
 <h3 id="before-update">{t("download.stable.notes.title")}</h3>
 <ul class="channel__notes">{notes}</ul>
@@ -580,6 +615,13 @@ Alcedo Studio {v} Preview, published on {PREVIEW["date"]}, is an early build for
 """
 
 
+def hotfix_txt() -> str:
+    if not HOTFIX:
+        return ""
+    return (f"- [Windows installer, AMD GPU Hotfix]({HOTFIX['download']}): Alcedo Studio 0.3.8 build 3017"
+            f" for AMD GPUs, .exe, SHA-256 {HOTFIX['sha256']}\n")
+
+
 def llms_txt() -> str:
     s = LANGS["en"].strings
     return f"""# Alcedo Studio
@@ -591,7 +633,7 @@ Alcedo Studio runs on Windows 10 or 11 (x64), on Apple Silicon Macs with macOS 1
 ## Download
 
 - [Windows installer]({DOWNLOAD['windows']}): Alcedo Studio {VERSION}, .exe
-- [macOS installer]({DOWNLOAD['mac']}): Alcedo Studio {VERSION}, .dmg for Apple Silicon
+{hotfix_txt()}- [macOS installer]({DOWNLOAD['mac']}): Alcedo Studio {VERSION}, .dmg for Apple Silicon
 - [Linux AppImage]({DOWNLOAD['linux']}): Alcedo Studio {VERSION}, x86_64, experimental, SHA-256 {SHA256['linux']}
 - [SHA-256 checksums for Windows]({CHECKSUMS['windows']})
 - [SHA-256 checksums for macOS]({CHECKSUMS['mac']})

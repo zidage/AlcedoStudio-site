@@ -75,6 +75,10 @@
 - download.stable.title: Alcedo Studio {version} 稳定版
 - download.stable.windows: Windows
 - download.stable.windows.note: Windows 10 或 11，x64，.exe 安装包
+- download.windows.official: 官方版
+- download.windows.official.note: {version}，构建 3016
+- download.windows.hotfix: AMD 显卡修复版
+- download.windows.hotfix.note: 0.3.8，构建 3017
 - download.stable.mac: macOS
 - download.stable.mac.note: Apple Silicon，macOS 13.3 或更高版本，.dmg
 - download.stable.linux: Linux
