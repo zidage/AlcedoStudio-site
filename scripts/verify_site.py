@@ -108,7 +108,7 @@ def check_download_links() -> None:
             err(f"{rel}: no macOS .dmg download link")
         links.update(found)
     for url in sorted(links):
-        request = Request(url, method="HEAD", headers={"User-Agent": "alcedo-site-verify"})
+        request = Request(url, method="HEAD", headers={"User-Agent": "altraw-site-verify"})
         try:
             with urlopen(request, timeout=20) as response:
                 if response.status != 200:

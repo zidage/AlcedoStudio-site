@@ -1,6 +1,6 @@
-# Alcedo Studio 0.3.8 功能列表
+# AltRaw 0.3.8 功能列表
 
-Alcedo Studio 0.3.8 的全部功能，按领域列出。
+AltRaw 0.3.8 的全部功能，按领域列出。
 
 Source: https://aoraw.org/zh-cn/features/
 
@@ -56,7 +56,7 @@ Source: https://aoraw.org/zh-cn/features/
 
 ## ALDRT 显示变换
 
-- **高光与色彩**: ALDRT 是 Alcedo Studio 默认的显示变换。设计时参考了 Kodak 5207 负片印到 2383 正片上的色彩变化。随着曝光增加，浅色先趋近白色，饱和度较高的颜色保留得更久。
+- **高光与色彩**: ALDRT 是 AltRaw 默认的显示变换。设计时参考了 Kodak 5207 负片印到 2383 正片上的色彩变化。随着曝光增加，浅色先趋近白色，饱和度较高的颜色保留得更久。
 - **高光滚降**: 直接截断时，红、绿、蓝各通道先后达到上限，亮部容易出现色块。用高光滚降控制颜色逐渐褪向白色的速度，用色相流调整高亮处的颜色走向。
 - **亮度映射**: 横轴每增加一挡，场景亮度翻倍。曲线在高光处逐渐变平，把更宽的亮度范围映射到屏幕可显示的范围内。调节中灰和对比度可以改变画面主体的亮度和层次。
 - **色彩控制**: 用纯度调整色彩浓度，用染料耦合控制颜色随亮度变化的程度。接近目标色域边界时，可单独调整色域色相流。
@@ -135,7 +135,7 @@ Source: https://aoraw.org/zh-cn/features/
 
 ## 系统要求
 
-Alcedo Studio 支持 64 位 Windows、Apple Silicon Mac 和 x86_64 Linux，均使用 Vulkan 1.3。
+AltRaw 支持 64 位 Windows、Apple Silicon Mac 和 x86_64 Linux，均使用 Vulkan 1.3。
 
 - **Windows**: Windows 10 或 11，x64，显卡及驱动需支持 Vulkan 1.3。
 - **macOS**: macOS 13.3 或更高版本，Apple Silicon（M1 或更新）。Vulkan 通过 MoltenVK 运行，MoltenVK 随应用提供。
@@ -147,7 +147,7 @@ Alcedo Studio 支持 64 位 Windows、Apple Silicon Mac 和 x86_64 Linux，均�
 
 ## 开源组件
 
-Alcedo Studio 以 Apache License 2.0（Apache-2.0）发布，使用了以下项目。0.1.2 到 0.3.8 预览版之间的版本以 GPL-3.0-only 发布。AI 降噪模型沿用 RawNIND 权重的许可证，以 GPL-3.0 和 CC BY 4.0 发布。完整列表和许可证见 [THIRD_PARTY_NOTICE.txt](https://github.com/zidage/AlcedoStudio/blob/main/THIRD_PARTY_NOTICE.txt)。
+AltRaw 以 Apache License 2.0（Apache-2.0）发布，使用了以下项目。0.1.2 到 0.3.8 预览版之间的版本以 GPL-3.0-only 发布。AI 降噪模型沿用 RawNIND 权重的许可证，以 GPL-3.0 和 CC BY 4.0 发布。完整列表和许可证见 [THIRD_PARTY_NOTICE.txt](https://github.com/zidage/AlcedoStudio/blob/main/THIRD_PARTY_NOTICE.txt)。
 
 - **RAW 与元数据**: LibRaw、Lensfun。
 - **图像与数据**: OpenImageIO、OpenCV、OpenColorIO、DuckDB。
@@ -158,7 +158,7 @@ Alcedo Studio 以 Apache License 2.0（Apache-2.0）发布，使用了以下项�
 - **AI**: SAM 2.1、S3OD、DINOv3、CLIP、RawNIND（UtNet2）、ONNX Runtime、DirectML。
 - **去马赛克**: 依据 Zhang 与 Wu（2005）编写的 LMMSE、DemosaicNet（Gharbi 等，2016）。
 - **高光重建**: 依据 Zhang 与 Brainard（2004）编写。
-- **商标**: ACES 是美国电影艺术与科学学院（A.M.P.A.S.）的商标。Alcedo Studio 是独立项目，与 A.M.P.A.S.、Academy Software Foundation 以及本页提到的其他作者均无关联，也未获得其背书。Kodak、Fujifilm 等胶片名称是其所有者的商标，仅用于标明胶片印片所模拟的胶片。
+- **商标**: ACES 是美国电影艺术与科学学院（A.M.P.A.S.）的商标。AltRaw 是独立项目，与 A.M.P.A.S.、Academy Software Foundation 以及本页提到的其他作者均无关联，也未获得其背书。Kodak、Fujifilm 等胶片名称是其所有者的商标，仅用于标明胶片印片所模拟的胶片。
 
 ## 照片署名
 

@@ -1,6 +1,6 @@
-# Alcedo Studio website
+# AltRaw website
 
-The standalone static website for Alcedo Studio, deployed through Cloudflare Workers.
+The standalone static website for AltRaw, deployed through Cloudflare Workers.
 Only `site/` is published. This repository intentionally contains only the deployment
 artifact and the validation tool, keeping Cloudflare's Git checkout small and website
 work separate from the desktop application.
@@ -83,7 +83,7 @@ JSON-LD (`SoftwareApplication` and `SoftwareSourceCode` on the home pages, `WebP
 (`run_worker_first`); every other file is served from static assets.
 
 - The language switcher links carry `?lang=en` or `?lang=zh-CN`. The Worker stores
-  the choice in the `alcedo_lang` cookie and redirects to the clean URL.
+  the choice in the `altraw_lang` cookie and redirects to the clean URL.
 - Without a stored choice, `Accept-Language` decides: any `zh*` preference goes to
   `/zh-cn/`, `en*` goes to the English pages, other languages are left alone.
 - Requests without `Accept-Language` (most crawlers) are never redirected, so each

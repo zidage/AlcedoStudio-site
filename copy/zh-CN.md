@@ -1,4 +1,4 @@
-# Alcedo Studio 网站文案：简体中文
+# AltRaw 网站文案：简体中文
 
 审核说明：
 
@@ -10,7 +10,7 @@
 
 ## 站点
 
-- site.name: Alcedo Studio
+- site.name: AltRaw
 
 - nav.features: 功能
 
@@ -36,7 +36,7 @@
 
 - footer.license: 许可证
 
-- footer.copyright: © 2026 Alcedo Studio
+- footer.copyright: © 2026 AltRaw
 
 - footer.credits: 照片署名
 
@@ -47,8 +47,8 @@
 
 ## 首页
 
-- home.meta.title: Alcedo Studio：现代 RAW 修图软件，支持 Windows、macOS 和 Linux
-- home.meta.description: Alcedo Studio 是免费开源的 RAW 修图软件和图片管理软件，支持 Windows、Apple Silicon Mac 和 Linux。在这里下载安装包、阅读文档或查看源代码。
+- home.meta.title: AltRaw：现代 RAW 修图软件，支持 Windows、macOS 和 Linux
+- home.meta.description: AltRaw 是免费开源的 RAW 修图软件和图片管理软件，支持 Windows、Apple Silicon Mac 和 Linux。在这里下载安装包、阅读文档或查看源代码。
 - home.tagline: 现代 RAW 修图软件
 - home.release: 当前版本 {version}，2026 年 12 月 10 日发布。
 - home.release.notes: 发布说明
@@ -65,14 +65,14 @@
 - home.older: 历史版本
 - home.features: 功能列表
 - home.cli: alcedo-cli 命令参考（英文）
-- home.screenshot.alt: Alcedo Studio 编辑器，打开了一张草原上羊群的照片，左侧是导航器和矢量示波器卡片，右侧是影调和色调曲线面板
+- home.screenshot.alt: AltRaw 编辑器，打开了一张草原上羊群的照片，左侧是导航器和矢量示波器卡片，右侧是影调和色调曲线面板
 
 ## 下载页
 
-- download.meta.title: 下载 Alcedo Studio：Windows、macOS 和 Linux
-- download.meta.description: 下载 Alcedo Studio {version}，支持 Windows、Apple Silicon Mac 和 Linux。
+- download.meta.title: 下载 AltRaw：Windows、macOS 和 Linux
+- download.meta.description: 下载 AltRaw {version}，支持 Windows、Apple Silicon Mac 和 Linux。
 - download.title: 下载
-- download.stable.title: Alcedo Studio {version} 稳定版
+- download.stable.title: AltRaw {version} 稳定版
 - download.stable.windows: Windows
 - download.stable.windows.note: Windows 10 或 11，x64，.exe 安装包
 - download.windows.official: 官方版
@@ -95,10 +95,10 @@
 
 ## 功能页
 
-- features.meta.title: Alcedo Studio {version} 功能列表
-- features.meta.description: Alcedo Studio {version} 的全部功能：RAW 解码、AI 降噪、DCP 相机配置文件、使用 ALDRT 显示变换的场景参考色彩、节点式调色、检视卡片与取色、AI 蒙版、胶片印片光谱胶片模拟、LUT、Vulkan 渲染引擎、支持挂载文件夹和项目维护的图库、搜索、版本与编辑预设、导出和 alcedo-cli。
+- features.meta.title: AltRaw {version} 功能列表
+- features.meta.description: AltRaw {version} 的全部功能：RAW 解码、AI 降噪、DCP 相机配置文件、使用 ALDRT 显示变换的场景参考色彩、节点式调色、检视卡片与取色、AI 蒙版、胶片印片光谱胶片模拟、LUT、Vulkan 渲染引擎、支持挂载文件夹和项目维护的图库、搜索、版本与编辑预设、导出和 alcedo-cli。
 - features.title: 功能
-- features.summary: Alcedo Studio {version} 的全部功能，按领域列出。
+- features.summary: AltRaw {version} 的全部功能，按领域列出。
 - features.contents: 目录
 
 - features.cameras: 支持的相机
@@ -118,7 +118,7 @@
 
 ### denoise: AI 降噪
 
-@media led | lab-led-in.jpg | 输入 | lab-led-public.jpg | RawNIND | lab-led-alcedo.jpg | Alcedo
+@media led | lab-led-in.jpg | 输入 | lab-led-public.jpg | RawNIND | lab-led-altraw.jpg | AltRaw
 @note Panasonic S5 II, ISO 4000 [降噪实验对比](https://github.com/zidage/alcedo-denoise-lab)
 - **降噪与去马赛克**：处理高感光度或需要大幅提亮阴影的 Bayer RAW 时，可在 RAW 解码中同时降噪和还原色彩。查看上图灯带的连续性和暗处的彩色噪点。
 - **批量降噪**：复制 RAW 解码设置，粘贴到同组照片。在编辑器和导出结果中查看降噪效果，图库缩略图仍按常规方式生成。
@@ -168,7 +168,7 @@
 
 @media tower | aldrt-3w.jpg | ALDRT | aces-3w.jpg | ACES 2.0
 @note 同一组调色参数，切换显示变换。东京塔，[Duecki1](https://discuss.pixls.us/t/zojo-ji-and-the-tokyo-tower/61159) [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-- **高光与色彩**：ALDRT 是 Alcedo Studio 默认的显示变换。设计时参考了 Kodak 5207 负片印到 2383 正片上的色彩变化。随着曝光增加，浅色先趋近白色，饱和度较高的颜色保留得更久。
+- **高光与色彩**：ALDRT 是 AltRaw 默认的显示变换。设计时参考了 Kodak 5207 负片印到 2383 正片上的色彩变化。随着曝光增加，浅色先趋近白色，饱和度较高的颜色保留得更久。
 @media sweep | sweep-clip.png | 直接截断 | sweep-aldrt.png | ALDRT
 @note 横向为不同色相，从下往上逐级增加曝光，范围为 −3 EV 至 +5 EV。
 - **高光滚降**：直接截断时，红、绿、蓝各通道先后达到上限，亮部容易出现色块。用高光滚降控制颜色逐渐褪向白色的速度，用色相流调整高亮处的颜色走向。
@@ -261,7 +261,7 @@
 
 ### requirements: 系统要求
 
-Alcedo Studio 支持 64 位 Windows、Apple Silicon Mac 和 x86_64 Linux，均使用 Vulkan 1.3。
+AltRaw 支持 64 位 Windows、Apple Silicon Mac 和 x86_64 Linux，均使用 Vulkan 1.3。
 
 - **Windows**：Windows 10 或 11，x64，显卡及驱动需支持 Vulkan 1.3。
 - **macOS**：macOS 13.3 或更高版本，Apple Silicon（M1 或更新）。Vulkan 通过 MoltenVK 运行，MoltenVK 随应用提供。
@@ -273,7 +273,7 @@ Alcedo Studio 支持 64 位 Windows、Apple Silicon Mac 和 x86_64 Linux，均�
 
 ### components: 开源组件
 
-Alcedo Studio 以 Apache License 2.0（Apache-2.0）发布，使用了以下项目。0.1.2 到 0.3.8 预览版之间的版本以 GPL-3.0-only 发布。AI 降噪模型沿用 RawNIND 权重的许可证，以 GPL-3.0 和 CC BY 4.0 发布。完整列表和许可证见 [THIRD_PARTY_NOTICE.txt](https://github.com/zidage/AlcedoStudio/blob/main/THIRD_PARTY_NOTICE.txt)。
+AltRaw 以 Apache License 2.0（Apache-2.0）发布，使用了以下项目。0.1.2 到 0.3.8 预览版之间的版本以 GPL-3.0-only 发布。AI 降噪模型沿用 RawNIND 权重的许可证，以 GPL-3.0 和 CC BY 4.0 发布。完整列表和许可证见 [THIRD_PARTY_NOTICE.txt](https://github.com/zidage/AlcedoStudio/blob/main/THIRD_PARTY_NOTICE.txt)。
 
 - **RAW 与元数据**：LibRaw、Lensfun。
 - **图像与数据**：OpenImageIO、OpenCV、OpenColorIO、DuckDB。
@@ -284,7 +284,7 @@ Alcedo Studio 以 Apache License 2.0（Apache-2.0）发布，使用了以下项�
 - **AI**：SAM 2.1、S3OD、DINOv3、CLIP、RawNIND（UtNet2）、ONNX Runtime、DirectML。
 - **去马赛克**：依据 Zhang 与 Wu（2005）编写的 LMMSE、DemosaicNet（Gharbi 等，2016）。
 - **高光重建**：依据 Zhang 与 Brainard（2004）编写。
-- **商标**：ACES 是美国电影艺术与科学学院（A.M.P.A.S.）的商标。Alcedo Studio 是独立项目，与 A.M.P.A.S.、Academy Software Foundation 以及本页提到的其他作者均无关联，也未获得其背书。Kodak、Fujifilm 等胶片名称是其所有者的商标，仅用于标明胶片印片所模拟的胶片。
+- **商标**：ACES 是美国电影艺术与科学学院（A.M.P.A.S.）的商标。AltRaw 是独立项目，与 A.M.P.A.S.、Academy Software Foundation 以及本页提到的其他作者均无关联，也未获得其背书。Kodak、Fujifilm 等胶片名称是其所有者的商标，仅用于标明胶片印片所模拟的胶片。
 
 ### credits: 照片署名
 

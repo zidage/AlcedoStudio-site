@@ -100,7 +100,7 @@ def build_card(lang: str, out_name: str, title_font: str, text_font: str, taglin
     logo = Image.open(SOURCES / "logo.png").convert("RGBA").resize((112, 112), Image.Resampling.LANCZOS)
     card.paste(logo, (150, 70), logo)
     draw = ImageDraw.Draw(card)
-    draw.text((290, 74), "Alcedo Studio", font=ImageFont.truetype(str(FONTS / title_font), 64), fill=(255, 255, 255))
+    draw.text((290, 74), "AltRaw", font=ImageFont.truetype(str(FONTS / title_font), 64), fill=(255, 255, 255))
     draw.text((292, 152), tagline, font=ImageFont.truetype(str(FONTS / text_font), 34), fill=(200, 205, 212))
     card.save(ASSETS / out_name, optimize=True)
     print(f"{out_name}: {(ASSETS / out_name).stat().st_size // 1024} KB")

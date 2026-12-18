@@ -8,7 +8,7 @@ string in `copy/en.md` and `copy/zh-CN.md`, and the generated text files.
 
 1. **No badges or pills.** No small bordered or filled labels, chips, or tags, such as a
    "Stable" or "Preview" badge. Write the word as text instead, for example in the
-   heading: "Alcedo Studio 0.3.7 稳定版". Exception: the maintainer explicitly approves
+   heading: "AltRaw 0.3.7 稳定版". Exception: the maintainer explicitly approves
    a specific badge.
 2. **No "·".** Do not use the middle dot as a separator, in copy or in markup. Separate
    links with CSS spacing (for example `a + a { margin-left: ... }`).

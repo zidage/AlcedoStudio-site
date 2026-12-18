@@ -11,7 +11,7 @@
 //    Requests without the header (most crawlers) are never redirected, so
 //    search engines index each language at its canonical URL.
 
-const COOKIE = "alcedo_lang";
+const COOKIE = "altraw_lang";
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
 // English path -> Chinese path. Both directions are derived from this table.

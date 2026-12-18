@@ -240,14 +240,14 @@ def structured_data(page: Page, title: str, description: str) -> str:
     lang, s = page.lang, page.lang.strings
     home = Page(lang, "home")
     app_id = f"{ORIGIN}/#software"
-    website = {"@type": "WebSite", "@id": f"{ORIGIN}/#website", "name": "Alcedo Studio", "url": f"{ORIGIN}/",
+    website = {"@type": "WebSite", "@id": f"{ORIGIN}/#website", "name": "AltRaw", "url": f"{ORIGIN}/",
                "inLanguage": ["en", "zh-CN"]}
     if page.kind == "home":
         features = [plain(x.title) for x in lang.sections if x.id not in FEATURE_LIST_SKIP]
         app = {
             "@type": "SoftwareApplication",
             "@id": app_id,
-            "name": "Alcedo Studio",
+            "name": "AltRaw",
             "description": plain(description),
             "url": home.url,
             "applicationCategory": "MultimediaApplication",
@@ -269,7 +269,7 @@ def structured_data(page: Page, title: str, description: str) -> str:
         }
         code = {
             "@type": "SoftwareSourceCode",
-            "name": "Alcedo Studio source code",
+            "name": "AltRaw source code",
             "codeRepository": REPO,
             "programmingLanguage": ["C++", "QML"],
             "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -282,7 +282,7 @@ def structured_data(page: Page, title: str, description: str) -> str:
             {"@type": "WebPage", "@id": page.url, "url": page.url, "name": plain(title), "description": plain(description),
              "inLanguage": lang.code, "about": {"@id": app_id}, "isPartOf": {"@id": f"{ORIGIN}/#website"}},
             {"@type": "BreadcrumbList", "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "Alcedo Studio", "item": home.url},
+                {"@type": "ListItem", "position": 1, "name": "AltRaw", "item": home.url},
                 {"@type": "ListItem", "position": 2, "name": plain(s[f"{page.kind}.title"]), "item": page.url},
             ]},
         ]
@@ -306,7 +306,7 @@ def head(page: Page, title: str, description: str) -> str:
 <link rel="alternate" hreflang="en" href="{en.url}">
 <link rel="alternate" hreflang="zh-CN" href="{zh.url}">
 <link rel="alternate" hreflang="x-default" href="{en.url}">
-<meta property="og:site_name" content="Alcedo Studio">
+<meta property="og:site_name" content="AltRaw">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:type" content="website">
@@ -335,7 +335,7 @@ def header(page: Page) -> str:
     current = lambda kind: ' aria-current="page"' if page.kind == kind else ""
     return f"""<a class="skip-link" href="#main">{inline(s["nav.skip"])}</a>
 <header class="bar"><div class="bar__in">
-<a class="brand" href="{page.rel(home.path)}"><img src="{page.rel('/assets/icon-180.png')}" width="30" height="30" alt="">Alcedo Studio</a>
+<a class="brand" href="{page.rel(home.path)}"><img src="{page.rel('/assets/icon-180.png')}" width="30" height="30" alt="">AltRaw</a>
 <nav aria-label="{attr(s['nav.label'])}">
 <a href="{page.rel(features.path)}"{current("features")}>{inline(s["nav.features"])}</a>
 <a class="bar__download" href="{page.rel(download.path)}"{current("download")}>{inline(s["nav.download"])}</a>
@@ -402,7 +402,7 @@ def home_page(page: Page) -> str:
 {shot}
 <div class="left" aria-hidden="true">{panels}</div>
 <div class="right" aria-hidden="true">{panels}</div>
-<div class="word"><h1>Alcedo Studio</h1><p>{t("home.tagline")}</p></div>
+<div class="word"><h1>AltRaw</h1><p>{t("home.tagline")}</p></div>
 </section>
 <section class="release" id="download">
 <div class="version"><p>{t("home.release")} <a href="{STABLE_NOTES}">{t("home.release.notes")}</a></p>
@@ -552,13 +552,13 @@ def not_found_page() -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
-<title>{attr(en["notfound.title"])} | Alcedo Studio</title>
+<title>{attr(en["notfound.title"])} | AltRaw</title>
 <!-- Root-relative URLs: this page is served for missing paths at any depth. -->
 <link rel="icon" href="/assets/icon-32.png" type="image/png" sizes="32x32">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header class="bar"><div class="bar__in"><a class="brand" href="/"><img src="/assets/icon-180.png" width="30" height="30" alt="">Alcedo Studio</a></div></header>
+<header class="bar"><div class="bar__in"><a class="brand" href="/"><img src="/assets/icon-180.png" width="30" height="30" alt="">AltRaw</a></div></header>
 <main id="main" class="not-found">
 <section><h1>{inline(en["notfound.title"])}</h1><p>{inline(en["notfound.text"])}</p>
 <p><a href="/">{inline(en["nav.home"])}</a> <a href="/features/">{inline(en["nav.features"])}</a> <a href="/download/">{inline(en["nav.download"])}</a></p></section>
@@ -606,7 +606,7 @@ def preview_txt() -> str:
     return f"""
 ## Preview
 
-Alcedo Studio {v} Preview, published on {PREVIEW["date"]}, is an early build for testing. It is not offered through the in-app update, and {VERSION} is still the stable version.
+AltRaw {v} Preview, published on {PREVIEW["date"]}, is an early build for testing. It is not offered through the in-app update, and {VERSION} is still the stable version.
 
 - [Windows installer]({d['windows']}): {v} Preview, .exe
 - [macOS installer]({d['mac']}): {v} Preview, .dmg for Apple Silicon
@@ -618,23 +618,23 @@ Alcedo Studio {v} Preview, published on {PREVIEW["date"]}, is an early build for
 def hotfix_txt() -> str:
     if not HOTFIX:
         return ""
-    return (f"- [Windows installer, AMD GPU Hotfix]({HOTFIX['download']}): Alcedo Studio 0.3.8 build 3017"
+    return (f"- [Windows installer, AMD GPU Hotfix]({HOTFIX['download']}): AltRaw 0.3.8 build 3017"
             f" for AMD GPUs, .exe, SHA-256 {HOTFIX['sha256']}\n")
 
 
 def llms_txt() -> str:
     s = LANGS["en"].strings
-    return f"""# Alcedo Studio
+    return f"""# AltRaw
 
 > {plain(s["home.meta.description"])} Current version: {VERSION}, released on {RELEASE_DATE}. License: Apache-2.0.
 
-Alcedo Studio runs on Windows 10 or 11 (x64), on Apple Silicon Macs with macOS 13.3 or later, and on x86_64 Linux (experimental AppImage). All three render with Vulkan 1.3. For a GPU without Vulkan 1.3, use the 0.3.8 Preview, the last version with CUDA, OpenCL, and Metal: {LEGACY}
+AltRaw runs on Windows 10 or 11 (x64), on Apple Silicon Macs with macOS 13.3 or later, and on x86_64 Linux (experimental AppImage). All three render with Vulkan 1.3. For a GPU without Vulkan 1.3, use the 0.3.8 Preview, the last version with CUDA, OpenCL, and Metal: {LEGACY}
 
 ## Download
 
-- [Windows installer]({DOWNLOAD['windows']}): Alcedo Studio {VERSION}, .exe
-{hotfix_txt()}- [macOS installer]({DOWNLOAD['mac']}): Alcedo Studio {VERSION}, .dmg for Apple Silicon
-- [Linux AppImage]({DOWNLOAD['linux']}): Alcedo Studio {VERSION}, x86_64, experimental, SHA-256 {SHA256['linux']}
+- [Windows installer]({DOWNLOAD['windows']}): AltRaw {VERSION}, .exe
+{hotfix_txt()}- [macOS installer]({DOWNLOAD['mac']}): AltRaw {VERSION}, .dmg for Apple Silicon
+- [Linux AppImage]({DOWNLOAD['linux']}): AltRaw {VERSION}, x86_64, experimental, SHA-256 {SHA256['linux']}
 - [SHA-256 checksums for Windows]({CHECKSUMS['windows']})
 - [SHA-256 checksums for macOS]({CHECKSUMS['mac']})
 - [Release notes and older versions]({RELEASES})
