@@ -34,7 +34,7 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 - home.meta.title: AltRaw: modern RAW editor for Windows, macOS, and Linux
 - home.meta.description: AltRaw is a free, open-source RAW editor and photo library for Windows, Apple Silicon Mac, and Linux. Download the installer, read the documentation, or view the source code.
 - home.tagline: Modern RAW editor
-- home.release: Version {version}, released on 10 December 2026.
+- home.release: Version {version}, released on 18 December 2026.
 - home.release.notes: Release notes
 - home.download.windows: Download for Windows
 - home.download.windows.note: Windows 10 or 11, x64, Vulkan 1.3
@@ -44,7 +44,7 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 - home.download.linux.note: x86_64 AppImage, experimental
 - home.checksums: SHA-256 checksums
 - home.all: All downloads
-- home.warning: Back up every project file (.alcd) before you update. 0.3.8 changes a project as soon as it opens it, and you cannot undo this. Photos edited in 0.3.7 or earlier look different in 0.3.8.
+- home.warning: Back up every project file (.alcd) before you update. 0.3.9 saves a project in a new compressed format, and 0.3.8 or an earlier version may not open that project. Photos with Clarity, Sharpen, a Radial Mask, or a Linear Gradient Mask from 0.3.8 can look different in 0.3.9.
 - home.warning.link: Before you update
 - home.older: Older versions
 - home.features: Feature list
@@ -60,7 +60,7 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 - download.stable.windows: Windows
 - download.stable.windows.note: Windows 10 or 11, x64, .exe installer
 - download.windows.official: Official
-- download.windows.official.note: {version}, build 3016
+- download.windows.official.note: {version}, build 3018
 - download.windows.hotfix: AMD GPU Hotfix
 - download.windows.hotfix.note: 0.3.8, build 3017
 - download.stable.mac: macOS
@@ -68,9 +68,9 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 - download.stable.linux: Linux
 - download.stable.linux.note: x86_64 AppImage, experimental
 - download.stable.notes.title: Before you update
-- download.stable.note.backup: Back up every project file (.alcd) first, for example to another disk. 0.3.8 changes a project as soon as it opens it, and you cannot undo this.
-- download.stable.note.look: Photos edited in 0.3.7 or earlier look different, because ALDRT replaces OpenDRT and LMMSE replaces the RCD demosaic. If your finished work has to keep its look, export it from 0.3.7 first.
-- download.stable.note.vulkan: The GPU and its driver must support Vulkan 1.3. Update the GPU driver first. For a GPU without Vulkan 1.3, use the [0.3.8 Preview]({legacy}), the last version with CUDA, OpenCL, and Metal.
+- download.stable.note.backup: Back up every project file (.alcd) first, for example to another disk. 0.3.9 saves a project in a new compressed format, and 0.3.8 or an earlier version may not open that project.
+- download.stable.note.look: Photos with Clarity, Sharpen, a Radial Mask, or a Linear Gradient Mask from 0.3.8 can look different in 0.3.9. Photos edited in 0.3.7 or earlier look different, because ALDRT replaces OpenDRT and LMMSE replaces the RCD demosaic. If your finished work has to keep its look, export it from the earlier version first.
+- download.stable.note.vulkan: The GPU and its driver must support Vulkan 1.3. Update the GPU driver first. AMD GPUs must be of the GCN architecture or later. If 0.3.8 did not start on your AMD GPU or showed a wrong image, use 0.3.9. For a GPU without Vulkan 1.3, use the [0.3.8 Preview]({legacy}), the last version with CUDA, OpenCL, and Metal.
 - download.stable.note.linux: Linux: Vulkan 1.3, Wayland or X11, and glibc 2.35 or later. On Ubuntu, install libvulkan1 and libopengl0. Make the file executable with `chmod +x` before you start it. AI features are not available yet, and the in-app update does not cover the AppImage.
 - download.stable.note.report: If you find a problem, [report it on GitHub]({issues}) with the files of the log folder (Settings > About opens it).
 - download.checksums: SHA-256 checksums
@@ -254,7 +254,8 @@ AltRaw runs on 64-bit Windows, on Macs with Apple Silicon, and on x86_64 Linux, 
 - **GPUs without Vulkan 1.3**: Use the [0.3.8 Preview](https://github.com/zidage/AltRaw/releases/tag/v0.3.8-preview), the last version with CUDA, OpenCL, and Metal.
 - **Memory**: 8 GB at least. 16 GB or more for large libraries.
 - **Downloads in the app**: AI models and film LUTs are separate downloads in Settings.
-- **Upgrading from 0.3.7 or earlier**: Back up every project file (.alcd) before you update. 0.3.8 changes a project as soon as it opens it, and you cannot undo this. Photos edited in 0.3.7 or earlier look different, because ALDRT replaces OpenDRT and LMMSE replaces RCD. Thumbnails render again after the update. Projects from 0.2.9 or earlier do not open in 0.3.
+- **Upgrading from 0.3.8**: Back up every project file (.alcd) before you update. 0.3.9 saves a project in a new compressed format, and 0.3.8 or an earlier version may not open that project. Photos with Clarity, Sharpen, a Radial Mask, or a Linear Gradient Mask from 0.3.8 can look different in 0.3.9.
+- **Upgrading from 0.3.7 or earlier**: Back up every project file (.alcd) before you update. 0.3.8 and later versions change a project as soon as they open it, and you cannot undo this. Photos edited in 0.3.7 or earlier look different, because ALDRT replaces OpenDRT and LMMSE replaces RCD. Thumbnails render again after the update. Projects from 0.2.9 or earlier do not open in 0.3.
 
 ### components: Open-source components
 

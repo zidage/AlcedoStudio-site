@@ -50,7 +50,7 @@
 - home.meta.title: AltRaw：现代 RAW 修图软件，支持 Windows、macOS 和 Linux
 - home.meta.description: AltRaw 是免费开源的 RAW 修图软件和图片管理软件，支持 Windows、Apple Silicon Mac 和 Linux。在这里下载安装包、阅读文档或查看源代码。
 - home.tagline: 现代 RAW 修图软件
-- home.release: 当前版本 {version}，2026 年 12 月 10 日发布。
+- home.release: 当前版本 {version}，2026 年 12 月 18 日发布。
 - home.release.notes: 发布说明
 - home.download.windows: 下载 Windows 版
 - home.download.windows.note: Windows 10 或 11，x64，Vulkan 1.3
@@ -60,7 +60,7 @@
 - home.download.linux.note: x86_64 AppImage，实验性
 - home.checksums: SHA-256 校验值
 - home.all: 全部下载
-- home.warning: 更新之前，请备份每一个项目文件（.alcd）。0.3.8 一旦打开项目就会修改项目文件，这个修改无法撤销。在 0.3.7 或更早版本中编辑过的照片，在 0.3.8 中的观感会发生变化。
+- home.warning: 更新之前，请备份每一个项目文件（.alcd）。0.3.9 以新的压缩格式保存项目，0.3.8 及更早版本可能无法打开这样的项目。在 0.3.8 中使用了清晰度、锐化、径向蒙版或线性渐变蒙版的照片，在 0.3.9 中的观感可能发生变化。
 - home.warning.link: 更新之前
 - home.older: 历史版本
 - home.features: 功能列表
@@ -76,7 +76,7 @@
 - download.stable.windows: Windows
 - download.stable.windows.note: Windows 10 或 11，x64，.exe 安装包
 - download.windows.official: 官方版
-- download.windows.official.note: {version}，构建 3016
+- download.windows.official.note: {version}，构建 3018
 - download.windows.hotfix: AMD 显卡修复版
 - download.windows.hotfix.note: 0.3.8，构建 3017
 - download.stable.mac: macOS
@@ -84,9 +84,9 @@
 - download.stable.linux: Linux
 - download.stable.linux.note: x86_64 AppImage，实验性
 - download.stable.notes.title: 更新之前
-- download.stable.note.backup: 先把每一个项目文件（.alcd）复制到安全的位置，例如另一块硬盘。0.3.8 一旦打开项目就会修改项目文件，这个修改无法撤销。
-- download.stable.note.look: 在 0.3.7 或更早版本中编辑过的照片观感会发生变化：ALDRT 取代了 OpenDRT，LMMSE 取代了 RCD 去马赛克。如果已完成作品的观感不能改变，请先用 0.3.7 导出这些作品。
-- download.stable.note.vulkan: 显卡及其驱动必须支持 Vulkan 1.3，请先更新显卡驱动。显卡不支持 Vulkan 1.3 时，请使用 [0.3.8 预览版]({legacy})，它是最后一个带有 CUDA、OpenCL 和 Metal 的版本。
+- download.stable.note.backup: 先把每一个项目文件（.alcd）复制到安全的位置，例如另一块硬盘。0.3.9 以新的压缩格式保存项目，0.3.8 及更早版本可能无法打开这样的项目。
+- download.stable.note.look: 在 0.3.8 中使用了清晰度、锐化、径向蒙版或线性渐变蒙版的照片，在 0.3.9 中的观感可能发生变化。在 0.3.7 或更早版本中编辑过的照片观感会发生变化：ALDRT 取代了 OpenDRT，LMMSE 取代了 RCD 去马赛克。如果已完成作品的观感不能改变，请先用原来的版本导出这些作品。
+- download.stable.note.vulkan: 显卡及其驱动必须支持 Vulkan 1.3，请先更新显卡驱动。AMD 显卡须为 GCN 架构或更新的架构。AMD 显卡无法启动 0.3.8 或图像显示错误时，请使用 0.3.9。显卡不支持 Vulkan 1.3 时，请使用 [0.3.8 预览版]({legacy})，它是最后一个带有 CUDA、OpenCL 和 Metal 的版本。
 - download.stable.note.linux: Linux：需要 Vulkan 1.3、Wayland 或 X11，以及 glibc 2.35 或更高版本。Ubuntu 上请安装 libvulkan1 和 libopengl0。启动之前用 `chmod +x` 为文件加上执行权限。AI 功能暂不可用，应用内更新不包含 AppImage。
 - download.stable.note.report: 遇到问题时，请[在 GitHub 上反馈]({issues})，并附上日志文件夹里的文件（“设置 > 关于”可以打开该文件夹）。
 - download.checksums: SHA-256 校验值
@@ -269,7 +269,8 @@ AltRaw 支持 64 位 Windows、Apple Silicon Mac 和 x86_64 Linux，均使用 Vu
 - **不支持 Vulkan 1.3 的显卡**：请使用 [0.3.8 预览版](https://github.com/zidage/AltRaw/releases/tag/v0.3.8-preview)，它是最后一个带有 CUDA、OpenCL 和 Metal 的版本。
 - **内存**：至少 8 GB，大型图库建议 16 GB 或以上。
 - **应用内下载**：AI 模型和胶片 LUT 需要在“设置”中单独下载。
-- **从 0.3.7 或更早版本升级**：更新之前请备份每一个项目文件（.alcd）。0.3.8 一旦打开项目就会修改项目文件，这个修改无法撤销。在 0.3.7 或更早版本中编辑过的照片观感会发生变化，因为 ALDRT 取代了 OpenDRT，LMMSE 取代了 RCD。更新后缩略图会重新渲染。0.3 无法打开 0.2.9 及更早版本的项目。
+- **从 0.3.8 升级**：更新之前请备份每一个项目文件（.alcd）。0.3.9 以新的压缩格式保存项目，0.3.8 及更早版本可能无法打开这样的项目。在 0.3.8 中使用了清晰度、锐化、径向蒙版或线性渐变蒙版的照片，在 0.3.9 中的观感可能发生变化。
+- **从 0.3.7 或更早版本升级**：更新之前请备份每一个项目文件（.alcd）。0.3.8 及之后的版本一旦打开项目就会修改项目文件，这个修改无法撤销。在 0.3.7 或更早版本中编辑过的照片观感会发生变化，因为 ALDRT 取代了 OpenDRT，LMMSE 取代了 RCD。更新后缩略图会重新渲染。0.3 无法打开 0.2.9 及更早版本的项目。
 
 ### components: 开源组件
 
