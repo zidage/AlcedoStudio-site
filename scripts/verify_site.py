@@ -94,7 +94,7 @@ def check_robots_and_sitemap() -> None:
 
 
 # Stable builds come from the update server; preview builds from GitHub Releases.
-DOWNLOAD_HOSTS = ("https://static.aoraw.org/", "https://github.com/zidage/AlcedoStudio/releases/download/")
+DOWNLOAD_HOSTS = ("https://static.aoraw.org/", "https://github.com/zidage/AltRaw/releases/download/")
 
 
 def check_download_links() -> None:

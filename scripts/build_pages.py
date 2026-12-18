@@ -34,7 +34,7 @@ RELEASE_DATE = "2026-12-10"
 UPDATED = "2026-12-11"  # sitemap lastmod
 BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3016"
 
-REPO = "https://github.com/zidage/AlcedoStudio"
+REPO = "https://github.com/zidage/AltRaw"
 RELEASES = f"{REPO}/releases"
 ISSUES = f"{REPO}/issues"
 STABLE_NOTES = f"{RELEASES}/tag/v{VERSION}"
