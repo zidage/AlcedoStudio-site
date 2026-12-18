@@ -1,8 +1,8 @@
 {
-  "name": "alcedo-website",
+  "name": "altraw-website",
   "version": "2.0.0",
   "private": true,
-  "description": "Static Alcedo Studio website (site/ is the deploy root)",
+  "description": "Static AltRaw website (site/ is the deploy root)",
   "scripts": {
     "deploy": "wrangler deploy",
     "dev": "wrangler dev",

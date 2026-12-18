@@ -12,15 +12,15 @@ test("the language switcher stores the choice and redirects to the clean URL", a
   const toChinese = await request("/features/?lang=zh-CN");
   assert.equal(toChinese.status, 302);
   assert.equal(toChinese.headers.get("Location"), "/zh-cn/features/");
-  assert.match(toChinese.headers.get("Set-Cookie"), /alcedo_lang=zh-CN/);
+  assert.match(toChinese.headers.get("Set-Cookie"), /altraw_lang=zh-CN/);
 
   const toEnglish = await request("/zh-cn/?lang=en");
   assert.equal(toEnglish.headers.get("Location"), "/");
-  assert.match(toEnglish.headers.get("Set-Cookie"), /alcedo_lang=en/);
+  assert.match(toEnglish.headers.get("Set-Cookie"), /altraw_lang=en/);
 });
 
 test("a stored choice wins over Accept-Language", async () => {
-  const stored = await request("/zh-cn/", { headers: { Cookie: "alcedo_lang=en", "Accept-Language": "zh-CN" } });
+  const stored = await request("/zh-cn/", { headers: { Cookie: "altraw_lang=en", "Accept-Language": "zh-CN" } });
   assert.equal(stored.headers.get("Location"), "/");
 });
 

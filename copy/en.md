@@ -1,4 +1,4 @@
-# Alcedo Studio website copy: English
+# AltRaw website copy: English
 
 Review notes:
 
@@ -11,7 +11,7 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 
 ## Site
 
-- site.name: Alcedo Studio
+- site.name: AltRaw
 - nav.features: Features
 - nav.docs: Documentation
 - nav.source: Source code
@@ -23,7 +23,7 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 - footer.label: Site
 - footer.issues: Report a problem
 - footer.license: License
-- footer.copyright: © 2026 Alcedo Studio
+- footer.copyright: © 2026 AltRaw
 - footer.credits: Photo credits
 
 - notfound.title: Page not found
@@ -31,8 +31,8 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 
 ## Home page
 
-- home.meta.title: Alcedo Studio: modern RAW editor for Windows, macOS, and Linux
-- home.meta.description: Alcedo Studio is a free, open-source RAW editor and photo library for Windows, Apple Silicon Mac, and Linux. Download the installer, read the documentation, or view the source code.
+- home.meta.title: AltRaw: modern RAW editor for Windows, macOS, and Linux
+- home.meta.description: AltRaw is a free, open-source RAW editor and photo library for Windows, Apple Silicon Mac, and Linux. Download the installer, read the documentation, or view the source code.
 - home.tagline: Modern RAW editor
 - home.release: Version {version}, released on 10 December 2026.
 - home.release.notes: Release notes
@@ -49,14 +49,14 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 - home.older: Older versions
 - home.features: Feature list
 - home.cli: alcedo-cli command reference
-- home.screenshot.alt: The Alcedo Studio editor with the Chinese interface, a photo of sheep on a grassland, the Navigator and Vectorscope cards on the left, and the Tone and Tone Curve panels on the right
+- home.screenshot.alt: The AltRaw editor with the Chinese interface, a photo of sheep on a grassland, the Navigator and Vectorscope cards on the left, and the Tone and Tone Curve panels on the right
 
 ## Download page
 
-- download.meta.title: Download Alcedo Studio for Windows, macOS, and Linux
-- download.meta.description: Download Alcedo Studio {version} for Windows, Apple Silicon Mac, and Linux.
+- download.meta.title: Download AltRaw for Windows, macOS, and Linux
+- download.meta.description: Download AltRaw {version} for Windows, Apple Silicon Mac, and Linux.
 - download.title: Download
-- download.stable.title: Alcedo Studio {version} Stable
+- download.stable.title: AltRaw {version} Stable
 - download.stable.windows: Windows
 - download.stable.windows.note: Windows 10 or 11, x64, .exe installer
 - download.windows.official: Official
@@ -79,10 +79,10 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 
 ## Features page
 
-- features.meta.title: Features of Alcedo Studio {version}
-- features.meta.description: All features of Alcedo Studio {version}: RAW decoding, AI Denoise, DCP camera profiles, scene-referred color with the ALDRT display transform, node-based grading, Inspect cards and the color probe, AI Masks, Film Print spectral film simulation, LUTs, the Vulkan render engine, the photo library with mounted folders and Project Maintenance, search, versions and edit presets, export, and alcedo-cli.
+- features.meta.title: Features of AltRaw {version}
+- features.meta.description: All features of AltRaw {version}: RAW decoding, AI Denoise, DCP camera profiles, scene-referred color with the ALDRT display transform, node-based grading, Inspect cards and the color probe, AI Masks, Film Print spectral film simulation, LUTs, the Vulkan render engine, the photo library with mounted folders and Project Maintenance, search, versions and edit presets, export, and alcedo-cli.
 - features.title: Features
-- features.summary: All features of Alcedo Studio {version}, by area.
+- features.summary: All features of AltRaw {version}, by area.
 - features.contents: Contents
 
 - features.cameras: Supported cameras
@@ -102,7 +102,7 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 
 ### denoise: AI denoising
 
-@media led | lab-led-in.jpg | Input | lab-led-public.jpg | RawNIND | lab-led-alcedo.jpg | Alcedo
+@media led | lab-led-in.jpg | Input | lab-led-public.jpg | RawNIND | lab-led-altraw.jpg | AltRaw
 @note Panasonic S5 II, ISO 4000 [Denoising study](https://github.com/zidage/alcedo-denoise-lab)
 - **Joint denoising and demosaicing**: For high ISO Bayer RAW files or deep shadows that need lifting, reduce noise during demosaicing. Compare the continuity of the light strips and the colored noise in the shadows above.
 - **Batch processing**: Copy RAW settings to a batch. Inspect noise reduction in the editor or exported files. Library thumbnails use standard demosaicing.
@@ -152,7 +152,7 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 
 @media tower | aldrt-3w.jpg | ALDRT | aces-3w.jpg | ACES 2.0
 @note Same grade with different display transforms. Tokyo Tower, [Duecki1](https://discuss.pixls.us/t/zojo-ji-and-the-tokyo-tower/61159) [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-- **Highlight color**: ALDRT is the default display transform in Alcedo Studio. Its highlight rendering draws on Kodak 5207 printed on 2383. As exposure rises, pale colors approach white first while saturated colors retain their color longer.
+- **Highlight color**: ALDRT is the default display transform in AltRaw. Its highlight rendering draws on Kodak 5207 printed on 2383. As exposure rises, pale colors approach white first while saturated colors retain their color longer.
 @media sweep | sweep-clip.png | Clipping | sweep-aldrt.png | ALDRT
 @note Hue varies across each row. Exposure increases from −3 EV at the bottom to +5 EV at the top.
 - **Highlight roll-off**: Clipping individual channels can leave abrupt bands of color in bright areas. Adjust highlight roll-off to control how quickly colors fade to white, and hue flow to shape the shifts along the way.
@@ -246,7 +246,7 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 
 ### requirements: System requirements
 
-Alcedo Studio runs on 64-bit Windows, on Macs with Apple Silicon, and on x86_64 Linux, with Vulkan 1.3.
+AltRaw runs on 64-bit Windows, on Macs with Apple Silicon, and on x86_64 Linux, with Vulkan 1.3.
 
 - **Windows**: Windows 10 or 11, x64, with a GPU and driver that support Vulkan 1.3.
 - **macOS**: macOS 13.3 or later on Apple Silicon (M1 or later). Vulkan runs through MoltenVK, which is included in the app.
@@ -258,7 +258,7 @@ Alcedo Studio runs on 64-bit Windows, on Macs with Apple Silicon, and on x86_64 
 
 ### components: Open-source components
 
-Alcedo Studio is released under the Apache License 2.0 (Apache-2.0) and uses these projects. The releases from 0.1.2 to the 0.3.8 Preview were under GPL-3.0-only. The AI Denoise model is under GPL-3.0 and CC BY 4.0, the licenses of the RawNIND weights. The full list and the licenses are in [THIRD_PARTY_NOTICE.txt](https://github.com/zidage/AlcedoStudio/blob/main/THIRD_PARTY_NOTICE.txt).
+AltRaw is released under the Apache License 2.0 (Apache-2.0) and uses these projects. The releases from 0.1.2 to the 0.3.8 Preview were under GPL-3.0-only. The AI Denoise model is under GPL-3.0 and CC BY 4.0, the licenses of the RawNIND weights. The full list and the licenses are in [THIRD_PARTY_NOTICE.txt](https://github.com/zidage/AlcedoStudio/blob/main/THIRD_PARTY_NOTICE.txt).
 
 - **RAW and metadata**: LibRaw, Lensfun.
 - **Images and data**: OpenImageIO, OpenCV, OpenColorIO, DuckDB.
@@ -269,7 +269,7 @@ Alcedo Studio is released under the Apache License 2.0 (Apache-2.0) and uses the
 - **AI**: SAM 2.1, S3OD, DINOv3, CLIP, RawNIND (UtNet2), ONNX Runtime, DirectML.
 - **Demosaicing**: LMMSE written from Zhang and Wu (2005), DemosaicNet (Gharbi et al., 2016).
 - **Highlights**: Written from Zhang and Brainard (2004).
-- **Trademarks**: ACES is a trademark of A.M.P.A.S. Alcedo Studio is an independent project and is not affiliated with or endorsed by A.M.P.A.S., the Academy Software Foundation, or the other authors named here. Film names such as Kodak and Fujifilm are trademarks of their owners and identify the films that Film Print simulates.
+- **Trademarks**: ACES is a trademark of A.M.P.A.S. AltRaw is an independent project and is not affiliated with or endorsed by A.M.P.A.S., the Academy Software Foundation, or the other authors named here. Film names such as Kodak and Fujifilm are trademarks of their owners and identify the films that Film Print simulates.
 
 ### credits: Photo credits
 
