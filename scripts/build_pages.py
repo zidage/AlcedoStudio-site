@@ -29,10 +29,10 @@ COPY = ROOT / "copy"
 ORIGIN = "https://aoraw.org"
 
 # Update these together for each release (and the date in home.release in copy/*.md).
-VERSION = "0.3.8"
-RELEASE_DATE = "2026-12-10"
-UPDATED = "2026-12-11"  # sitemap lastmod
-BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3016"
+VERSION = "0.3.9"
+RELEASE_DATE = "2026-12-18"
+UPDATED = "2026-12-18"  # sitemap lastmod
+BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3018"
 
 REPO = "https://github.com/zidage/AltRaw"
 RELEASES = f"{REPO}/releases"
@@ -41,9 +41,9 @@ STABLE_NOTES = f"{RELEASES}/tag/v{VERSION}"
 
 # Windows and macOS come from the update server; the Linux AppImage only from GitHub Releases.
 DOWNLOAD = {
-    "windows": f"{BUILDS}/windows-x86_64/AlcedoStudio-0.3.8-Windows-AMD64.exe",
-    "mac": f"{BUILDS}/macos-arm64/AlcedoStudio-0.3.8-Darwin-arm64.dmg",
-    "linux": f"{RELEASES}/download/v{VERSION}/AlcedoStudio-0.3.8-Linux-x86_64.AppImage",
+    "windows": f"{BUILDS}/windows-x86_64/AltRaw-0.3.9-Windows-AMD64.exe",
+    "mac": f"{BUILDS}/macos-arm64/AltRaw-0.3.9-Darwin-arm64.dmg",
+    "linux": f"{RELEASES}/download/v{VERSION}/AltRaw-0.3.9-Linux-x86_64.AppImage",
 }
 CHECKSUMS = {
     "windows": f"{BUILDS}/windows-x86_64/SHA256SUMS-windows-x86_64.txt",
@@ -51,19 +51,18 @@ CHECKSUMS = {
 }
 # SHA-256 of each file: the SHA256SUMS files above and, for Linux, the release notes.
 SHA256 = {
-    "windows": "b619b63365fc027345b0e6b8a925014dbe6dcad8bd7b1f6059ad6d94b19340aa",
-    "mac": "2abeb28e4bebc2257e169a35a0c6af5897e6e3ffd490721b4763b94bbd09e332",
-    "linux": "fa3fda02d4e874c1f3d293cf2eced9b328f63240d455a6819b4a73199208e955",
+    "windows": "96b032836120ff27e5ba72d782b618ae5dd1a9e6db8096ef102fa6f857f29a92",
+    "mac": "e3241d767b612ac5df187178b2c2d265cba9a59a1c15d564c15ce5dc48f2de47",
+    "linux": "88220d2d651a119f936247e1881071268a5a560a8c67c1bbe7482e51287d57a6",
 }
 # The last release with CUDA, OpenCL, and Metal, for GPUs without Vulkan 1.3 ({legacy} in the copy).
 LEGACY = f"{RELEASES}/tag/v0.3.8-preview"
 
 # A Windows build for AMD GPUs, only on GitHub Releases and not in the in-app update. The Windows
 # button offers it beside the official build. Set HOTFIX = None to remove the choice.
-HOTFIX: dict | None = {
-    "download": f"{RELEASES}/download/v0.3.8-hotfix/AlcedoStudio-0.3.8-Windows-AMD64.exe",
-    "sha256": "17399d2c9594ee9f57738463a048476d5cb6ce9cfe3f3a53c70eca571028ae0f",
-}
+HOTFIX: dict | None = None
+# Example: {"download": f"{RELEASES}/download/v0.3.8-hotfix/AlcedoStudio-0.3.8-Windows-AMD64.exe",
+#           "sha256": "17399d2c9594ee9f57738463a048476d5cb6ce9cfe3f3a53c70eca571028ae0f"}
 
 # The preview on GitHub Releases, shown beside the stable version on the download page and
 # announced on the home page. It is not offered through the in-app update. Set PREVIEW = None when
