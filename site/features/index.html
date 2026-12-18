@@ -86,7 +86,7 @@
 <a href="../features/" aria-current="page">Features</a>
 <a class="bar__download" href="../download/">Download</a>
 <a href="https://zidage.github.io/AlcedoStudio_docs/en/docs/intro">Documentation</a>
-<a href="https://github.com/zidage/AlcedoStudio">Source code</a>
+<a href="https://github.com/zidage/AltRaw">GitHub</a>
 <a href="../zh-cn/features/?lang=zh-CN" lang="zh-CN" hreflang="zh-CN">中文</a>
 </nav>
 </div></header>
@@ -96,7 +96,7 @@
 <div class="read"><section id="raw"><h2>RAW processing</h2>
 <a class="screen" href="../assets/shots/raw-en-1920.webp"><picture><source type="image/avif" srcset="../assets/shots/raw-en-1280.avif 1280w, ../assets/shots/raw-en-1920.avif 1920w, ../assets/shots/raw-en-2560.avif 2560w" sizes="(max-width: 800px) 92vw, 69vw"><img src="../assets/shots/raw-en-1920.webp" width="2560" height="1383" alt="The RAW Decode page of the Develop node: camera profile, white balance, and lens calibration with the detected lens, next to a photo of water lilies" fetchpriority="high" decoding="async"></picture></a>
 <div class="entry"><h3>RAW decoding</h3><p>Open Bayer and Fujifilm X-Trans RAW files, DNGs from phones and drones, and high-efficiency NEFs from the Nikon Z 8, Z 9, Z 6 III and Z 50 II.</p></div>
-<div class="refs"><a href="https://github.com/zidage/AlcedoStudio/blob/main/docs/supported_cameras.md">Supported cameras</a><a href="https://github.com/zidage/AlcedoStudio/blob/main/docs/supported_raw_formats.md">RAW formats</a></div>
+<div class="refs"><a href="https://github.com/zidage/AltRaw/blob/main/docs/supported_cameras.md">Supported cameras</a><a href="https://github.com/zidage/AltRaw/blob/main/docs/supported_raw_formats.md">RAW formats</a></div>
 <div class="entry"><h3>Demosaicing</h3><p>Use LMMSE or Neural for Bayer files and Neural or Legacy for X-Trans. At actual size, compare the colors along twig edges and the texture of the leaves.</p></div>
 <div class="gallery dm"><figure><a href="../assets/features/dm-branch-lmmse.png"><img src="../assets/features/dm-branch-lmmse.png" width="780" height="780" loading="lazy" decoding="async" alt="LMMSE"></a><figcaption>LMMSE</figcaption></figure><figure><a href="../assets/features/dm-branch-net.png"><img src="../assets/features/dm-branch-net.png" width="780" height="780" loading="lazy" decoding="async" alt="Neural"></a><figcaption>Neural</figcaption></figure></div>
 <div class="entry"><h3>Highlight reconstruction</h3><p>Estimate missing color from the channels that still hold detail in bright clouds, reflections and lights. Detail lost in every channel cannot be recovered.</p></div>
@@ -236,13 +236,13 @@
 <div class="entry"><h3>Windows</h3><p>Windows 10 or 11, x64, with a GPU and driver that support Vulkan 1.3.</p></div>
 <div class="entry"><h3>macOS</h3><p>macOS 13.3 or later on Apple Silicon (M1 or later). Vulkan runs through MoltenVK, which is included in the app.</p></div>
 <div class="entry"><h3>Linux (0.3.8)</h3><p>Experimental. x86_64 with a Vulkan 1.3 driver, in a Wayland or X11 session. The AppImage is built on Ubuntu 22.04 and starts on distributions with glibc 2.35 or later. It needs the Vulkan loader and libOpenGL of the distribution (on Ubuntu: libvulkan1 and libopengl0). So far it has run on a software Vulkan driver only. The in-app update covers Windows and macOS: on Linux, download the new AppImage from the release page.</p></div>
-<div class="entry"><h3>GPUs without Vulkan 1.3</h3><p>Use the <a href="https://github.com/zidage/AlcedoStudio/releases/tag/v0.3.8-preview">0.3.8 Preview</a>, the last version with CUDA, OpenCL, and Metal.</p></div>
+<div class="entry"><h3>GPUs without Vulkan 1.3</h3><p>Use the <a href="https://github.com/zidage/AltRaw/releases/tag/v0.3.8-preview">0.3.8 Preview</a>, the last version with CUDA, OpenCL, and Metal.</p></div>
 <div class="entry"><h3>Memory</h3><p>8 GB at least. 16 GB or more for large libraries.</p></div>
 <div class="entry"><h3>Downloads in the app</h3><p>AI models and film LUTs are separate downloads in Settings.</p></div>
 <div class="entry"><h3>Upgrading from 0.3.7 or earlier</h3><p>Back up every project file (.alcd) before you update. 0.3.8 changes a project as soon as it opens it, and you cannot undo this. Photos edited in 0.3.7 or earlier look different, because ALDRT replaces OpenDRT and LMMSE replaces RCD. Thumbnails render again after the update. Projects from 0.2.9 or earlier do not open in 0.3.</p></div>
 </section>
 <section id="components"><h2>Open-source components</h2>
-<p>AltRaw is released under the Apache License 2.0 (Apache-2.0) and uses these projects. The releases from 0.1.2 to the 0.3.8 Preview were under GPL-3.0-only. The AI Denoise model is under GPL-3.0 and CC BY 4.0, the licenses of the RawNIND weights. The full list and the licenses are in <a href="https://github.com/zidage/AlcedoStudio/blob/main/THIRD_PARTY_NOTICE.txt">THIRD_PARTY_NOTICE.txt</a>.</p>
+<p>AltRaw is released under the Apache License 2.0 (Apache-2.0) and uses these projects. The releases from 0.1.2 to the 0.3.8 Preview were under GPL-3.0-only. The AI Denoise model is under GPL-3.0 and CC BY 4.0, the licenses of the RawNIND weights. The full list and the licenses are in <a href="https://github.com/zidage/AltRaw/blob/main/THIRD_PARTY_NOTICE.txt">THIRD_PARTY_NOTICE.txt</a>.</p>
 <div class="entry"><h3>RAW and metadata</h3><p>LibRaw, Lensfun.</p></div>
 <div class="entry"><h3>Images and data</h3><p>OpenImageIO, OpenCV, OpenColorIO, DuckDB.</p></div>
 <div class="entry"><h3>Interface</h3><p>Qt, QuickQanava.</p></div>
@@ -272,9 +272,9 @@
 <a href="../features/">Features</a>
 <a href="../download/">Download</a>
 <a href="https://zidage.github.io/AlcedoStudio_docs/en/docs/intro">Documentation</a>
-<a href="https://github.com/zidage/AlcedoStudio">Source code</a>
-<a href="https://github.com/zidage/AlcedoStudio/issues">Report a problem</a>
-<a href="https://github.com/zidage/AlcedoStudio/blob/main/LICENSE">License</a>
+<a href="https://github.com/zidage/AltRaw">GitHub</a>
+<a href="https://github.com/zidage/AltRaw/issues">Report a problem</a>
+<a href="https://github.com/zidage/AltRaw/blob/main/LICENSE">License</a>
 <a href="../features/#credits">Photo credits</a>
 <a href="../zh-cn/features/?lang=zh-CN" lang="zh-CN" hreflang="zh-CN">中文</a>
 </nav>

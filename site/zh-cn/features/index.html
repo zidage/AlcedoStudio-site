@@ -86,7 +86,7 @@
 <a href="../../zh-cn/features/" aria-current="page">功能</a>
 <a class="bar__download" href="../../zh-cn/download/">下载</a>
 <a href="https://zidage.github.io/AlcedoStudio_docs/docs/intro">文档</a>
-<a href="https://github.com/zidage/AlcedoStudio">源代码</a>
+<a href="https://github.com/zidage/AltRaw">GitHub</a>
 <a href="../../features/?lang=en" lang="en" hreflang="en">English</a>
 </nav>
 </div></header>
@@ -96,7 +96,7 @@
 <div class="read"><section id="raw"><h2>RAW 处理</h2>
 <a class="screen" href="../../assets/shots/raw-zh-1920.webp"><picture><source type="image/avif" srcset="../../assets/shots/raw-zh-1280.avif 1280w, ../../assets/shots/raw-zh-1920.avif 1920w, ../../assets/shots/raw-zh-2560.avif 2560w" sizes="(max-width: 800px) 92vw, 69vw"><img src="../../assets/shots/raw-zh-1920.webp" width="2560" height="1383" alt="Develop 节点的 RAW 解码页：相机配置文件、白平衡，以及识别出镜头的镜头校正，左侧是睡莲照片" fetchpriority="high" decoding="async"></picture></a>
 <div class="entry"><h3>RAW 解码</h3><p>直接打开 Bayer 和 Fujifilm X-Trans RAW、手机和无人机拍摄的 DNG，以及 Nikon Z 8、Z 9、Z 6 III 和 Z 50 II 的高效率 NEF 文件。</p></div>
-<div class="refs"><a href="https://github.com/zidage/AlcedoStudio/blob/main/docs/supported_cameras.md">支持的相机</a><a href="https://github.com/zidage/AlcedoStudio/blob/main/docs/supported_raw_formats.md">RAW 格式</a></div>
+<div class="refs"><a href="https://github.com/zidage/AltRaw/blob/main/docs/supported_cameras.md">支持的相机</a><a href="https://github.com/zidage/AltRaw/blob/main/docs/supported_raw_formats.md">RAW 格式</a></div>
 <div class="entry"><h3>去马赛克</h3><p>Bayer 默认使用 LMMSE，也可选择神经网络。X-Trans 默认使用神经网络，另有传统插值可选。放大到实际像素，比较细枝边缘的颜色和叶片纹理。</p></div>
 <div class="gallery dm"><figure><a href="../../assets/features/dm-branch-lmmse.png"><img src="../../assets/features/dm-branch-lmmse.png" width="780" height="780" loading="lazy" decoding="async" alt="LMMSE"></a><figcaption>LMMSE</figcaption></figure><figure><a href="../../assets/features/dm-branch-net.png"><img src="../../assets/features/dm-branch-net.png" width="780" height="780" loading="lazy" decoding="async" alt="神经网络"></a><figcaption>神经网络</figcaption></figure></div>
 <div class="entry"><h3>高光重建</h3><p>部分颜色通道过曝时，利用其余通道估算缺失的颜色。适合处理逆光下的云层、反光和明亮的灯光。所有通道都过曝的部分无法还原原有细节。</p></div>
@@ -236,13 +236,13 @@
 <div class="entry"><h3>Windows</h3><p>Windows 10 或 11，x64，显卡及驱动需支持 Vulkan 1.3。</p></div>
 <div class="entry"><h3>macOS</h3><p>macOS 13.3 或更高版本，Apple Silicon（M1 或更新）。Vulkan 通过 MoltenVK 运行，MoltenVK 随应用提供。</p></div>
 <div class="entry"><h3>Linux (0.3.8)</h3><p>实验性。x86_64，需要 Vulkan 1.3 驱动，可用于 Wayland 或 X11 会话。AppImage 在 Ubuntu 22.04 上构建，可以在 glibc 2.35 及以上的发行版上启动。需要发行版提供 Vulkan 加载器和 libOpenGL（Ubuntu 上是 libvulkan1 和 libopengl0）。目前只在软件 Vulkan 驱动上运行过。应用内更新只覆盖 Windows 和 macOS，Linux 请从发布页面下载新的 AppImage。</p></div>
-<div class="entry"><h3>不支持 Vulkan 1.3 的显卡</h3><p>请使用 <a href="https://github.com/zidage/AlcedoStudio/releases/tag/v0.3.8-preview">0.3.8 预览版</a>，它是最后一个带有 CUDA、OpenCL 和 Metal 的版本。</p></div>
+<div class="entry"><h3>不支持 Vulkan 1.3 的显卡</h3><p>请使用 <a href="https://github.com/zidage/AltRaw/releases/tag/v0.3.8-preview">0.3.8 预览版</a>，它是最后一个带有 CUDA、OpenCL 和 Metal 的版本。</p></div>
 <div class="entry"><h3>内存</h3><p>至少 8 GB，大型图库建议 16 GB 或以上。</p></div>
 <div class="entry"><h3>应用内下载</h3><p>AI 模型和胶片 LUT 需要在“设置”中单独下载。</p></div>
 <div class="entry"><h3>从 0.3.7 或更早版本升级</h3><p>更新之前请备份每一个项目文件（.alcd）。0.3.8 一旦打开项目就会修改项目文件，这个修改无法撤销。在 0.3.7 或更早版本中编辑过的照片观感会发生变化，因为 ALDRT 取代了 OpenDRT，LMMSE 取代了 RCD。更新后缩略图会重新渲染。0.3 无法打开 0.2.9 及更早版本的项目。</p></div>
 </section>
 <section id="components"><h2>开源组件</h2>
-<p>AltRaw 以 Apache License 2.0（Apache-2.0）发布，使用了以下项目。0.1.2 到 0.3.8 预览版之间的版本以 GPL-3.0-only 发布。AI 降噪模型沿用 RawNIND 权重的许可证，以 GPL-3.0 和 CC BY 4.0 发布。完整列表和许可证见 <a href="https://github.com/zidage/AlcedoStudio/blob/main/THIRD_PARTY_NOTICE.txt">THIRD_PARTY_NOTICE.txt</a>。</p>
+<p>AltRaw 以 Apache License 2.0（Apache-2.0）发布，使用了以下项目。0.1.2 到 0.3.8 预览版之间的版本以 GPL-3.0-only 发布。AI 降噪模型沿用 RawNIND 权重的许可证，以 GPL-3.0 和 CC BY 4.0 发布。完整列表和许可证见 <a href="https://github.com/zidage/AltRaw/blob/main/THIRD_PARTY_NOTICE.txt">THIRD_PARTY_NOTICE.txt</a>。</p>
 <div class="entry"><h3>RAW 与元数据</h3><p>LibRaw、Lensfun。</p></div>
 <div class="entry"><h3>图像与数据</h3><p>OpenImageIO、OpenCV、OpenColorIO、DuckDB。</p></div>
 <div class="entry"><h3>界面</h3><p>Qt、QuickQanava。</p></div>
@@ -272,9 +272,9 @@
 <a href="../../zh-cn/features/">功能</a>
 <a href="../../zh-cn/download/">下载</a>
 <a href="https://zidage.github.io/AlcedoStudio_docs/docs/intro">文档</a>
-<a href="https://github.com/zidage/AlcedoStudio">源代码</a>
-<a href="https://github.com/zidage/AlcedoStudio/issues">报告问题</a>
-<a href="https://github.com/zidage/AlcedoStudio/blob/main/LICENSE">许可证</a>
+<a href="https://github.com/zidage/AltRaw">GitHub</a>
+<a href="https://github.com/zidage/AltRaw/issues">报告问题</a>
+<a href="https://github.com/zidage/AltRaw/blob/main/LICENSE">许可证</a>
 <a href="../../zh-cn/features/#credits">照片署名</a>
 <a href="../../features/?lang=en" lang="en" hreflang="en">English</a>
 </nav>
