@@ -76,7 +76,7 @@
 - download.stable.windows: Windows
 - download.stable.windows.note: Windows 10 或 11，x64，.exe 安装包
 - download.windows.official: 官方版
-- download.windows.official.note: {version}，构建 3018
+- download.windows.official.note: {version}，构建 3019
 - download.windows.hotfix: AMD 显卡修复版
 - download.windows.hotfix.note: 0.3.8，构建 3017
 - download.stable.mac: macOS

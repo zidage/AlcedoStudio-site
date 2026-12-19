@@ -33,6 +33,8 @@ VERSION = "0.3.9"
 RELEASE_DATE = "2026-12-18"
 UPDATED = "2026-12-18"  # sitemap lastmod
 BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3018"
+# Windows has a later build of the same version (Intel Iris Xe start correction).
+WINDOWS_BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3019"
 
 REPO = "https://github.com/zidage/AltRaw"
 RELEASES = f"{REPO}/releases"
@@ -41,19 +43,19 @@ STABLE_NOTES = f"{RELEASES}/tag/v{VERSION}"
 
 # Windows and macOS come from the update server; the Linux AppImage only from GitHub Releases.
 DOWNLOAD = {
-    "windows": f"{BUILDS}/windows-x86_64/AltRaw-0.3.9-Windows-AMD64.exe",
+    "windows": f"{WINDOWS_BUILDS}/windows-x86_64/AltRaw-0.3.9-Windows-AMD64.exe",
     "mac": f"{BUILDS}/macos-arm64/AltRaw-0.3.9-Darwin-arm64.dmg",
     "linux": f"{RELEASES}/download/v{VERSION}/AltRaw-0.3.9-Linux-x86_64.AppImage",
 }
 CHECKSUMS = {
-    "windows": f"{BUILDS}/windows-x86_64/SHA256SUMS-windows-x86_64.txt",
+    "windows": f"{WINDOWS_BUILDS}/windows-x86_64/SHA256SUMS-windows-x86_64.txt",
     "mac": f"{BUILDS}/macos-arm64/SHA256SUMS-macos-arm64.txt",
 }
 # SHA-256 of each file: the SHA256SUMS files above and, for Linux, the release notes.
 SHA256 = {
-    "windows": "96b032836120ff27e5ba72d782b618ae5dd1a9e6db8096ef102fa6f857f29a92",
+    "windows": "877535f3ca342263d6b355ae9a5d0df15d477ea8645db1c4282c7b01be6c5063",
     "mac": "e3241d767b612ac5df187178b2c2d265cba9a59a1c15d564c15ce5dc48f2de47",
-    "linux": "88220d2d651a119f936247e1881071268a5a560a8c67c1bbe7482e51287d57a6",
+    "linux": "74c4adaec1243b27de4bfdb6953c0ee9ea0de811d3746b32029e0d79582325a7",
 }
 # The last release with CUDA, OpenCL, and Metal, for GPUs without Vulkan 1.3 ({legacy} in the copy).
 LEGACY = f"{RELEASES}/tag/v0.3.8-preview"
