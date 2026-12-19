@@ -60,7 +60,7 @@ Feature sections use @shot for localized screenshots, @media for a layout and fi
 - download.stable.windows: Windows
 - download.stable.windows.note: Windows 10 or 11, x64, .exe installer
 - download.windows.official: Official
-- download.windows.official.note: {version}, build 3019
+- download.windows.official.note: {version}, build 3020
 - download.windows.hotfix: AMD GPU Hotfix
 - download.windows.hotfix.note: 0.3.8, build 3017
 - download.stable.mac: macOS

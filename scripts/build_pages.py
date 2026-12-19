@@ -31,10 +31,8 @@ ORIGIN = "https://aoraw.org"
 # Update these together for each release (and the date in home.release in copy/*.md).
 VERSION = "0.3.9"
 RELEASE_DATE = "2026-12-18"
-UPDATED = "2026-12-18"  # sitemap lastmod
-BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3018"
-# Windows has a later build of the same version (Intel Iris Xe start correction).
-WINDOWS_BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3019"
+UPDATED = "2026-12-19"  # sitemap lastmod
+BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3020"
 
 REPO = "https://github.com/zidage/AltRaw"
 RELEASES = f"{REPO}/releases"
@@ -43,19 +41,19 @@ STABLE_NOTES = f"{RELEASES}/tag/v{VERSION}"
 
 # Windows and macOS come from the update server; the Linux AppImage only from GitHub Releases.
 DOWNLOAD = {
-    "windows": f"{WINDOWS_BUILDS}/windows-x86_64/AltRaw-0.3.9-Windows-AMD64.exe",
+    "windows": f"{BUILDS}/windows-x86_64/AltRaw-0.3.9-Windows-AMD64.exe",
     "mac": f"{BUILDS}/macos-arm64/AltRaw-0.3.9-Darwin-arm64.dmg",
     "linux": f"{RELEASES}/download/v{VERSION}/AltRaw-0.3.9-Linux-x86_64.AppImage",
 }
 CHECKSUMS = {
-    "windows": f"{WINDOWS_BUILDS}/windows-x86_64/SHA256SUMS-windows-x86_64.txt",
+    "windows": f"{BUILDS}/windows-x86_64/SHA256SUMS-windows-x86_64.txt",
     "mac": f"{BUILDS}/macos-arm64/SHA256SUMS-macos-arm64.txt",
 }
 # SHA-256 of each file: the SHA256SUMS files above and, for Linux, the release notes.
 SHA256 = {
-    "windows": "877535f3ca342263d6b355ae9a5d0df15d477ea8645db1c4282c7b01be6c5063",
-    "mac": "e3241d767b612ac5df187178b2c2d265cba9a59a1c15d564c15ce5dc48f2de47",
-    "linux": "74c4adaec1243b27de4bfdb6953c0ee9ea0de811d3746b32029e0d79582325a7",
+    "windows": "b69a6fc6c8eb771de101bc085218ea9a366bbb363549b5d562c1c38ca532f957",
+    "mac": "46a2e8b83c6407dbc30adfea0bf9db98491695559d4f5001c8f958e4abb9bdb7",
+    "linux": "598f36f8de857ebb12082bc7d5da7f875902ef3cae0031212ca1df6f7da350ea",
 }
 # The last release with CUDA, OpenCL, and Metal, for GPUs without Vulkan 1.3 ({legacy} in the copy).
 LEGACY = f"{RELEASES}/tag/v0.3.8-preview"
