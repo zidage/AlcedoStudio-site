@@ -31,8 +31,8 @@ ORIGIN = "https://aoraw.org"
 # Update these together for each release (and the date in home.release in copy/*.md).
 VERSION = "0.3.9"
 RELEASE_DATE = "2026-12-18"
-UPDATED = "2026-12-19"  # sitemap lastmod
-BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3020"
+UPDATED = "2026-12-22"  # sitemap lastmod
+BUILDS = "https://static.aoraw.org/updates/v1/stable/builds/3021"
 
 REPO = "https://github.com/zidage/AltRaw"
 RELEASES = f"{REPO}/releases"
@@ -51,8 +51,8 @@ CHECKSUMS = {
 }
 # SHA-256 of each file: the SHA256SUMS files above and, for Linux, the release notes.
 SHA256 = {
-    "windows": "b69a6fc6c8eb771de101bc085218ea9a366bbb363549b5d562c1c38ca532f957",
-    "mac": "46a2e8b83c6407dbc30adfea0bf9db98491695559d4f5001c8f958e4abb9bdb7",
+    "windows": "c5496e6ee2d86aa41303e6e7b38ef202908824e2301aca4e11d4730d744ac0b1",
+    "mac": "095c7a2d04c49137a0434b0c5076bd45fc765bcff46ef2d48402ed2945b138b7",
     "linux": "598f36f8de857ebb12082bc7d5da7f875902ef3cae0031212ca1df6f7da350ea",
 }
 # The last release with CUDA, OpenCL, and Metal, for GPUs without Vulkan 1.3 ({legacy} in the copy).
