@@ -8,7 +8,7 @@ AltRaw runs on Windows 10 or 11 (x64), on Apple Silicon Macs with macOS 13.3 or 
 
 - [Windows installer](https://static.aoraw.org/updates/v1/stable/builds/3021/windows-x86_64/AltRaw-0.3.9-Windows-AMD64.exe): AltRaw 0.3.9, .exe
 - [macOS installer](https://static.aoraw.org/updates/v1/stable/builds/3021/macos-arm64/AltRaw-0.3.9-Darwin-arm64.dmg): AltRaw 0.3.9, .dmg for Apple Silicon
-- [Linux AppImage](https://github.com/zidage/AltRaw/releases/download/v0.3.9/AltRaw-0.3.9-Linux-x86_64.AppImage): AltRaw 0.3.9, x86_64, experimental, SHA-256 598f36f8de857ebb12082bc7d5da7f875902ef3cae0031212ca1df6f7da350ea
+- [Linux AppImage](https://github.com/zidage/AltRaw/releases/download/v0.3.9/AltRaw-0.3.9-Linux-x86_64.AppImage): AltRaw 0.3.9, x86_64, experimental, SHA-256 7125fd577e3895b23715a202c2d30e334ac518f689784d8833672680b7a47169
 - [SHA-256 checksums for Windows](https://static.aoraw.org/updates/v1/stable/builds/3021/windows-x86_64/SHA256SUMS-windows-x86_64.txt)
 - [SHA-256 checksums for macOS](https://static.aoraw.org/updates/v1/stable/builds/3021/macos-arm64/SHA256SUMS-macos-arm64.txt)
 - [Release notes and older versions](https://github.com/zidage/AltRaw/releases)
