@@ -53,7 +53,7 @@ CHECKSUMS = {
 SHA256 = {
     "windows": "c5496e6ee2d86aa41303e6e7b38ef202908824e2301aca4e11d4730d744ac0b1",
     "mac": "095c7a2d04c49137a0434b0c5076bd45fc765bcff46ef2d48402ed2945b138b7",
-    "linux": "598f36f8de857ebb12082bc7d5da7f875902ef3cae0031212ca1df6f7da350ea",
+    "linux": "7125fd577e3895b23715a202c2d30e334ac518f689784d8833672680b7a47169",
 }
 # The last release with CUDA, OpenCL, and Metal, for GPUs without Vulkan 1.3 ({legacy} in the copy).
 LEGACY = f"{RELEASES}/tag/v0.3.8-preview"
